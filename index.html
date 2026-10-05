@@ -23,7 +23,15 @@
 
   <!-- Background canvas -->
   <canvas id="bg-canvas"></canvas>
-  <div class="stock-grain"></div>
+  <!-- The wear pass. Runs last, over everything including the type —
+       see litho.css and the-mult-poster/wear.frag. -->
+  <div class="wear" aria-hidden="true">
+    <span class="exposure"></span>
+    <span class="fibre"></span>
+    <span class="blotch"></span>
+    <span class="fold"></span>
+    <span class="grit"></span>
+  </div>
   <script>
   /* Background: the real drilling drawing for The Gateless Gate front panel.
      34HP x 3U (172.72 x 128.5 mm). Hole centres below are the actual
@@ -198,7 +206,7 @@
           </div>
           <div class="lead-col lead-col--text">
           <div class="project-diagram">
-            <img src="diagrams/gateless-gate.png" alt="The Gateless Gate FPGA architecture" loading="lazy">
+            <img src="diagrams/gateless-gate.svg" alt="The Gateless Gate FPGA architecture" loading="lazy">
           </div>
           <p class="project-desc">
             An FPGA-based Eurorack modular synthesizer platform with a novel approach to
@@ -248,7 +256,7 @@
           </div>
           <p class="project-context">GPU-Accelerated 3D Magnetic Tape Simulation &middot; C++/Metal</p>
           <div class="project-diagram">
-            <img src="diagrams/physical-tape.png" alt="Physical Tape 3D GPU simulation architecture" loading="lazy">
+            <img src="diagrams/physical-tape.svg" alt="Physical Tape 3D GPU simulation architecture" loading="lazy">
           </div>
           <p class="project-desc">
             Real-time magnetic tape saturation emulator using GPU-accelerated 3D simulation.
@@ -281,7 +289,7 @@
           </div>
           <p class="project-context">Waveguide Uilleann Pipes Synthesizer &middot; C++/Metal</p>
           <div class="project-diagram">
-            <img src="diagrams/piobaire.png" alt="Piobaire waveguide synthesis architecture" loading="lazy">
+            <img src="diagrams/piobaire.svg" alt="Piobaire waveguide synthesis architecture" loading="lazy">
           </div>
           <p class="project-desc">
             Physics-based virtual instrument modelling Irish uilleann pipes using digital waveguide synthesis
@@ -321,7 +329,7 @@
             <img src="images/screenshots/mlems-training-flow.png" alt="Hybrid residual training data flow" loading="lazy">
           </div>
           <div class="project-diagram">
-            <img src="diagrams/mlems-synthi.png" alt="MLEMS Synthi hybrid VA+Neural architecture" loading="lazy">
+            <img src="diagrams/mlems-synthi.svg" alt="MLEMS Synthi hybrid VA+Neural architecture" loading="lazy">
           </div>
           <p class="project-desc">
             JUCE audio plugin emulating the EMS VCS3/Synthi diode ladder filter using a hybrid architecture:
@@ -359,7 +367,7 @@
             <img src="images/screenshots/teorainn-web-ui.png" alt="teorainn web interface" loading="lazy">
           </div>
           <div class="project-diagram">
-            <img src="diagrams/teorainn.png" alt="teorainn FDN reverb architecture" loading="lazy">
+            <img src="diagrams/teorainn.svg" alt="teorainn FDN reverb architecture" loading="lazy">
           </div>
           <p class="project-desc">
             Professional-quality algorithmic reverb inspired by the Lexicon 224/480L. Dual 8-delay feedback
@@ -388,7 +396,7 @@
           </div>
           <p class="project-context">Extended Karplus-Strong Guitar Synthesizer &middot; Faust</p>
           <div class="project-diagram">
-            <img src="diagrams/eks.png" alt="Extended Karplus-Strong feedback delay architecture" loading="lazy">
+            <img src="diagrams/eks.svg" alt="Extended Karplus-Strong feedback delay architecture" loading="lazy">
           </div>
           <p class="project-desc">
             Physics-based plucked string synthesizer implementing Julius O. Smith's Extended
@@ -415,7 +423,7 @@
           </div>
           <p class="project-context">Physical Model of Granular Collisions &middot; MATLAB</p>
           <div class="project-diagram">
-            <img src="diagrams/windgrain.png" alt="windgrain collision physics pipeline" loading="lazy">
+            <img src="diagrams/windgrain.svg" alt="windgrain collision physics pipeline" loading="lazy">
           </div>
           <p class="project-desc">
             Physical model of grains of sand colliding in space. Simulates the acoustic behaviour
@@ -447,7 +455,7 @@
             <img src="images/screenshots/bela-serge-signal-flow.png" alt="Re:verb system signal flow diagram" loading="lazy">
           </div>
           <div class="project-diagram">
-            <img src="diagrams/bela-serge-reseq.png" alt="Bela Serge Resonant Equaliser architecture" loading="lazy">
+            <img src="diagrams/bela-serge-reseq.svg" alt="Bela Serge Resonant Equaliser architecture" loading="lazy">
           </div>
           <p class="project-desc">
             Implementation of the Serge Resonant Equaliser for the Bela embedded audio platform.
@@ -471,7 +479,7 @@
           </div>
           <p class="project-context">LM13700 OTA Analog Circuit Design</p>
           <div class="project-diagram">
-            <img src="diagrams/oto-biscuit.png" alt="OTO Biscuit OTA circuit architecture" loading="lazy">
+            <img src="diagrams/oto-biscuit.svg" alt="OTO Biscuit OTA circuit architecture" loading="lazy">
           </div>
           <p class="project-desc">
             Analog circuit recreation of the OTO Biscuit synthesizer/effects processor using
@@ -501,7 +509,7 @@
           </div>
           <p class="project-context">Binaural &amp; Stereo Audio Processing &middot; Harman Corporation</p>
           <div class="project-diagram">
-            <img src="diagrams/harman-spatial.png" alt="Harman spatial audio processing" loading="lazy">
+            <img src="diagrams/harman-spatial.svg" alt="Harman spatial audio processing" loading="lazy">
           </div>
           <p class="project-desc">
             Research and development of binaural and stereo audio processing in collaboration
@@ -527,7 +535,7 @@
             <img src="images/screenshots/binaural-gui-main.png" alt="Binaural HRTF spatial audio GUI" loading="lazy">
           </div>
           <div class="project-diagram">
-            <img src="diagrams/binaural-hrtf.png" alt="Binaural HRTF processing pipeline" loading="lazy">
+            <img src="diagrams/binaural-hrtf.svg" alt="Binaural HRTF processing pipeline" loading="lazy">
           </div>
           <p class="project-desc">
             Comprehensive body of work in binaural spatial audio. Head-trackable HRTF rendering
@@ -555,7 +563,7 @@
           </div>
           <p class="project-context">EMS Stockholm &mdash; Guest Composer Residency</p>
           <div class="project-diagram">
-            <img src="diagrams/wavenet-filter.png" alt="WaveNet analog filter emulation architecture" loading="lazy">
+            <img src="diagrams/wavenet-filter.svg" alt="WaveNet analog filter emulation architecture" loading="lazy">
           </div>
           <p class="project-desc">
             Neural network models using WaveNet and CNN architectures to emulate analog synthesizer filters.
@@ -590,7 +598,7 @@
             <img src="images/screenshots/emotion-dsp-mapping.png" alt="EmotionToCV emotion-to-DSP parameter mapping" loading="lazy">
           </div>
           <div class="project-diagram">
-            <img src="diagrams/emotion-to-cv.png" alt="EmotionToCV pipeline architecture" loading="lazy">
+            <img src="diagrams/emotion-to-cv.svg" alt="EmotionToCV pipeline architecture" loading="lazy">
           </div>
           <p class="project-desc">
             Real-time emotion detection driving modular synthesizer control voltage. JUCE plugin version
@@ -636,7 +644,7 @@
             <img src="images/screenshots/neuroverse-sound-settings.png" alt="Neuroverse VR sound settings with EQ and reverb controls" loading="lazy">
           </div>
           <div class="project-diagram">
-            <img src="diagrams/neuroverse.png" alt="Neuroverse adaptive sensory platform architecture" loading="lazy">
+            <img src="diagrams/neuroverse.svg" alt="Neuroverse adaptive sensory platform architecture" loading="lazy">
           </div>
           <p class="project-desc">
             An adaptive platform building empathy between neurodivergent and neurotypical individuals
@@ -666,7 +674,7 @@
           </div>
           <p class="project-context">Polychromatic Microtonal Isomorphic Controller &middot; Python</p>
           <div class="project-diagram">
-            <img src="diagrams/erae-polytone.png" alt="ERAE Polytone microtonal controller pipeline" loading="lazy">
+            <img src="diagrams/erae-polytone.svg" alt="ERAE Polytone microtonal controller pipeline" loading="lazy">
           </div>
           <p class="project-desc">
             Microtonal isomorphic controller for the ERAE II hexagonal touch surface. Supports arbitrary
@@ -693,7 +701,7 @@
           </div>
           <p class="project-context">Proteus-Style Exploration Game &middot; Godot 4.5</p>
           <div class="project-diagram">
-            <img src="diagrams/verdant-drift.png" alt="Verdant Drift procedural world and generative music" loading="lazy">
+            <img src="diagrams/verdant-drift.svg" alt="Verdant Drift procedural world and generative music" loading="lazy">
           </div>
           <p class="project-desc">
             3D exploration game with generative bioacoustic music. Procedurally generated environments
@@ -748,7 +756,7 @@
             <img src="images/screenshots/plinky-interface-ui.png" alt="PlinkyInterface Pro plugin UI" loading="lazy">
           </div>
           <div class="project-diagram">
-            <img src="diagrams/hw-preset-managers.png" alt="Hardware synth preset manager architecture" loading="lazy">
+            <img src="diagrams/hw-preset-managers.svg" alt="Hardware synth preset manager architecture" loading="lazy">
           </div>
           <p class="project-desc">
             Suite of JUCE-based audio plugins for managing presets and interfacing with
@@ -774,7 +782,7 @@
           </div>
           <p class="project-context">ML Training Data Pipeline &middot; C++/JUCE</p>
           <div class="project-diagram">
-            <img src="diagrams/ir-capture.png" alt="IR capture and ML training pipeline" loading="lazy">
+            <img src="diagrams/ir-capture.svg" alt="IR capture and ML training pipeline" loading="lazy">
           </div>
           <p class="project-desc">
             JUCE audio plugin for capturing impulse responses from analog filters for machine learning
@@ -798,7 +806,7 @@
           </div>
           <p class="project-context">Thread-Safe Remote Script &middot; Python</p>
           <div class="project-diagram">
-            <img src="diagrams/ableton-liveapi.png" alt="Ableton LiveAPI thread-safe remote script" loading="lazy">
+            <img src="diagrams/ableton-liveapi.svg" alt="Ableton LiveAPI thread-safe remote script" loading="lazy">
           </div>
           <p class="project-desc">
             Thread-safe Python Remote Script for Ableton Live exposing 220+ LiveAPI tools
@@ -885,7 +893,7 @@
           </div>
           <p class="project-context">USB Audio Class 2.0 on STM32L476 &middot; C</p>
           <div class="project-diagram">
-            <img src="diagrams/usb-audio-stm32.png" alt="USB Audio STM32 signal chain" loading="lazy">
+            <img src="diagrams/usb-audio-stm32.svg" alt="USB Audio STM32 signal chain" loading="lazy">
           </div>
           <p class="project-desc">
             USB Audio Class 2.0 implementation for STM32L476 using TinyUSB. 48kHz/16-bit stereo
@@ -913,7 +921,7 @@
             <img src="images/screenshots/guitar-physical-model-ui.png" alt="Guitar physical modeling JUCE plugin UI" loading="lazy">
           </div>
           <div class="project-diagram">
-            <img src="diagrams/guitar-physical-model.png" alt="Guitar physical modeling pipeline" loading="lazy">
+            <img src="diagrams/guitar-physical-model.svg" alt="Guitar physical modeling pipeline" loading="lazy">
           </div>
           <p class="project-desc">
             End-to-end physical modelling of guitar acoustics: from theoretical analysis and parameter
@@ -952,7 +960,7 @@
             <img src="images/screenshots/gaulosen-spectrogram-crane.png" alt="Common crane spectrogram analysis" loading="lazy">
           </div>
           <div class="project-diagram">
-            <img src="diagrams/bioacoustics.png" alt="Bioacoustics research pipeline" loading="lazy">
+            <img src="diagrams/bioacoustics.svg" alt="Bioacoustics research pipeline" loading="lazy">
           </div>
           <p class="project-desc">
             Field-based bioacoustic monitoring and analysis. Gaulossen Nature Reserve acoustic monitoring study.
@@ -978,7 +986,7 @@
           </div>
           <p class="project-context">Signal Processing &middot; Simulation &middot; Psychoacoustics</p>
           <div class="project-diagram">
-            <img src="diagrams/acoustics-research.png" alt="Acoustics and DSP research areas" loading="lazy">
+            <img src="diagrams/acoustics-research.svg" alt="Acoustics and DSP research areas" loading="lazy">
           </div>
           <p class="project-desc">
             Research and coursework spanning acoustic signal processing, room acoustics,

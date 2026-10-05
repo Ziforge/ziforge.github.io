@@ -1763,3 +1763,105 @@ footer .container::after {
   display: block;
   margin-top: var(--space-sm);
 }
+
+/* ============================================================
+   SCREENED INK
+   The wear pass gave the sheet its texture, but the ink itself
+   was still laying down flat. On the poster nothing is flat —
+   every area of colour is screened, including the inside of the
+   display type. That is most of what "texture" means there.
+   ============================================================ */
+
+/* --- Display type carries its own screen ------------------- */
+.hero-name,
+#projects .section-title {
+  background-color: var(--plate-1);
+  background-image:
+    radial-gradient(circle at center,
+      rgba(22, 21, 15, 0.55) 0.5px, transparent 0.65px);
+  background-size: var(--screen-1-cell) var(--screen-1-cell);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The ink thins where the drum ran light — a second, coarser
+   dropout over the first so the screen isn't a regular lattice. */
+.hero-name {
+  background-image:
+    radial-gradient(circle at center,
+      rgba(22, 21, 15, 0.55) 0.5px, transparent 0.65px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='2' seed='17'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.086 0 0 0 0 0.082 0 0 0 0 0.059 0 0 0 -0.9 0.52'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23d)'/%3E%3C/svg%3E");
+  background-size: var(--screen-1-cell) var(--screen-1-cell), 220px 220px;
+}
+
+/* --- Flat colour fields get the coarse plate-2 screen ------ */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--plate-3);
+  background-image:
+    radial-gradient(circle at center,
+      rgba(22, 21, 15, 0.42) 1px, transparent 1.2px);
+  background-size: var(--screen-3-cell) var(--screen-3-cell);
+}
+
+.btn-primary:hover {
+  background-color: var(--plate-1);
+  background-image:
+    radial-gradient(circle at center,
+      rgba(22, 21, 15, 0.42) 1px, transparent 1.2px);
+}
+
+/* --- Mats under figures are screened, not plain panels ----- */
+#projects .project-diagram {
+  background-color: var(--sheet-raised);
+  background-image:
+    radial-gradient(circle at center,
+      var(--plate-1-08) 0.5px, transparent 0.65px);
+  background-size: var(--screen-2-cell) var(--screen-2-cell);
+}
+
+/* --- Category bands: a coarse plate-2 tint, the one place the
+       green ink appears as a field rather than as a ghost ---- */
+#projects .project-category {
+  position: relative;
+}
+
+#projects .project-category::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.6rem;
+  bottom: -0.6rem;
+  z-index: -1;
+  background-image:
+    radial-gradient(circle at center,
+      var(--plate-2-15) 1.2px, transparent 1.5px);
+  background-size: var(--screen-2-cell) var(--screen-2-cell);
+  mask-image: linear-gradient(90deg, rgba(0,0,0,0.9), transparent 62%);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.9), transparent 62%);
+}
+
+/* --- Photographs print through a screen too ---------------- */
+.hero-photo img,
+#projects .project-image img {
+  position: relative;
+}
+
+.hero-photo::after,
+#projects .project-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at center,
+      rgba(22, 21, 15, 0.30) 0.6px, transparent 0.75px);
+  background-size: var(--screen-1-cell) var(--screen-1-cell);
+  mix-blend-mode: multiply;
+}
+
+.hero-photo,
+#projects .project-image { position: relative; }
