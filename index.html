@@ -22,135 +22,94 @@
   <!-- Background canvas -->
   <canvas id="bg-canvas"></canvas>
   <script>
+  /* Background: the real drilling drawing for The Gateless Gate front panel.
+     34HP x 3U (172.72 x 128.5 mm). Hole centres below are the actual
+     coordinates from diagrams/gateless-gate-panel.svg, in millimetres:
+     34 Thonkiconn jacks (6.4mm) and 40 knob shafts. Nothing here is decorative
+     noise -- it is the panel you could drill from. */
   (function(){
     var canvas = document.getElementById('bg-canvas');
     if (!canvas) return;
     var ctx = canvas.getContext('2d');
-    var W, H, time = 0;
-    var imageData, pixels;
 
-    // Permutation table for Perlin noise
-    var perm = new Uint8Array(512);
-    (function(){
-      var p = [];
-      for (var i = 0; i < 256; i++) p[i] = i;
-      for (var i = 255; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = p[i]; p[i] = p[j]; p[j] = tmp;
-      }
-      for (var i = 0; i < 512; i++) perm[i] = p[i & 255];
-    })();
+    var PANEL_W = 172.72, PANEL_H = 128.5;        // mm, 34HP x 3U
+    var HOLES = [[10.0,23.0,3.2,0],[24.0,23.0,3.2,0],[38.0,23.0,3.2,0],[52.0,23.0,3.2,0],[66.0,23.0,3.2,0],[80.0,23.0,3.2,0],[94.0,23.0,3.2,0],[108.0,23.0,3.2,0],[120.0,23.0,3.2,0],[134.0,23.0,3.2,0],[148.0,23.0,3.2,0],[162.0,23.0,3.2,0],[22.0,42.0,12.5,1],[22.0,42.0,9.5,1],[64.0,42.0,12.5,1],[64.0,42.0,9.5,1],[108.0,42.0,12.5,1],[108.0,42.0,9.5,1],[150.0,42.0,12.5,1],[150.0,42.0,9.5,1],[15.0,67.0,10.0,1],[15.0,67.0,7.9,1],[9.0,87.0,3.2,0],[21.0,87.0,3.2,0],[43.0,67.0,10.0,1],[43.0,67.0,7.9,1],[37.0,87.0,3.2,0],[49.0,87.0,3.2,0],[71.0,67.0,10.0,1],[71.0,67.0,7.9,1],[65.0,87.0,3.2,0],[77.0,87.0,3.2,0],[101.0,67.0,10.0,1],[101.0,67.0,7.9,1],[95.0,87.0,3.2,0],[107.0,87.0,3.2,0],[129.0,67.0,10.0,1],[129.0,67.0,7.9,1],[123.0,87.0,3.2,0],[135.0,87.0,3.2,0],[157.0,67.0,10.0,1],[157.0,67.0,7.9,1],[151.0,87.0,3.2,0],[163.0,87.0,3.2,0],[12.0,103.0,6.5,1],[12.0,103.0,4.76,1],[12.0,116.0,3.2,0],[28.0,103.0,6.5,1],[28.0,103.0,4.76,1],[28.0,116.0,3.2,0],[44.0,103.0,6.5,1],[44.0,103.0,4.76,1],[44.0,116.0,3.2,0],[60.0,103.0,6.5,1],[60.0,103.0,4.76,1],[60.0,116.0,3.2,0],[76.0,103.0,6.5,1],[76.0,103.0,4.76,1],[76.0,116.0,3.2,0],[96.0,103.0,6.5,1],[96.0,103.0,4.76,1],[96.0,116.0,3.2,0],[112.0,103.0,6.5,1],[112.0,103.0,4.76,1],[112.0,116.0,3.2,0],[128.0,103.0,6.5,1],[128.0,103.0,4.76,1],[128.0,116.0,3.2,0],[144.0,103.0,6.5,1],[144.0,103.0,4.76,1],[144.0,116.0,3.2,0],[160.0,103.0,6.5,1],[160.0,103.0,4.76,1],[160.0,116.0,3.2,0]];                            // [x_mm, y_mm, r_mm, 0=jack 1=knob]
 
-    // 2D gradient vectors
-    var grad2 = [[1,1],[-1,1],[1,-1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
-
-    function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
-    function lerp(a, b, t) { return a + t * (b - a); }
-
-    function perlin2(x, y) {
-      var xi = Math.floor(x) & 255, yi = Math.floor(y) & 255;
-      var xf = x - Math.floor(x), yf = y - Math.floor(y);
-      var u = fade(xf), v = fade(yf);
-
-      var aa = perm[perm[xi] + yi], ab = perm[perm[xi] + yi + 1];
-      var ba = perm[perm[xi + 1] + yi], bb = perm[perm[xi + 1] + yi + 1];
-
-      var g, dot;
-      g = grad2[aa & 7]; var d00 = g[0] * xf + g[1] * yf;
-      g = grad2[ba & 7]; var d10 = g[0] * (xf - 1) + g[1] * yf;
-      g = grad2[ab & 7]; var d01 = g[0] * xf + g[1] * (yf - 1);
-      g = grad2[bb & 7]; var d11 = g[0] * (xf - 1) + g[1] * (yf - 1);
-
-      return lerp(lerp(d00, d10, u), lerp(d01, d11, u), v);
-    }
-
-    // Fractal Brownian Motion — layered noise
-    function fbm(x, y, octaves) {
-      var val = 0, amp = 0.5, freq = 1;
-      for (var i = 0; i < octaves; i++) {
-        val += amp * perlin2(x * freq, y * freq);
-        amp *= 0.5;
-        freq *= 2;
-      }
-      return val;
-    }
-
-    // Render at reduced resolution for performance, then scale up
-    var SCALE = 2; // render at 1/2 resolution
-    var offCanvas, offCtx;
+    var W, H, dpr, scroll = 0, raf = null;
 
     function resize() {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-      // Off-screen canvas at reduced resolution
-      offCanvas = document.createElement('canvas');
-      offCanvas.width = Math.ceil(W / SCALE);
-      offCanvas.height = Math.ceil(H / SCALE);
-      offCtx = offCanvas.getContext('2d');
-      imageData = offCtx.createImageData(offCanvas.width, offCanvas.height);
-      pixels = imageData.data;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
     }
 
-    // Color palette: amber #e8a835, cyan #5bc0be
-    var amberR = 232, amberG = 168, amberB = 53;
-    var cyanR = 91, cyanG = 192, cyanB = 190;
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
 
-    function frame() {
-      time += 0.004;
+      // One panel spans ~72% of the viewport width; tile it on a staggered grid.
+      var scale = Math.min(W * 0.38, 420) / PANEL_W;
+      var pw = PANEL_W * scale, ph = PANEL_H * scale;
+      var gapX = pw * 0.14, gapY = ph * 0.22;
+      var stepX = pw + gapX, stepY = ph + gapY;
 
-      var w = offCanvas.width, h = offCanvas.height;
-      var noiseScale = 0.008;
-      var grainScale = 0.06;
+      // Parallax: the field drifts at a third of scroll speed.
+      var offY = -(scroll * 0.33) % stepY;
 
-      for (var y = 0; y < h; y++) {
-        for (var x = 0; x < w; x++) {
-          var idx = (y * w + x) * 4;
-
-          // Slow-moving Perlin noise for color field
-          var n1 = fbm(x * noiseScale + time * 0.3, y * noiseScale + time * 0.2, 3);
-          // Second noise layer offset for variation
-          var n2 = fbm(x * noiseScale * 1.5 + 50 + time * 0.15, y * noiseScale * 1.5 + 50 - time * 0.1, 2);
-
-          // Fine grain noise (fast, high frequency)
-          var grain = (Math.random() - 0.5) * 0.12;
-
-          // Map n1 to color blend: negative=amber, positive=cyan
-          var blend = (n1 + 1) * 0.5; // 0..1
-          var r = amberR + (cyanR - amberR) * blend;
-          var g = amberG + (cyanG - amberG) * blend;
-          var b = amberB + (cyanB - amberB) * blend;
-
-          // Brightness from combined noise — mostly dark with visible peaks
-          var brightness = (n1 * 0.4 + n2 * 0.35 + grain) * 0.5 + 0.5;
-          brightness = Math.max(0, Math.min(1, brightness));
-          // Boost contrast: push darks darker, lights brighter
-          brightness = brightness * brightness;
-
-          var intensity = brightness * 0.6;
-
-          pixels[idx]     = (r * intensity) | 0;
-          pixels[idx + 1] = (g * intensity) | 0;
-          pixels[idx + 2] = (b * intensity) | 0;
-          pixels[idx + 3] = 255;
+      ctx.lineWidth = 1;
+      for (var row = -1; row * stepY + offY < H + stepY; row++) {
+        var y0 = row * stepY + offY;
+        // Stagger alternate rows so the tiling never reads as a grid.
+        var x0 = (row % 2 ? -pw * 0.44 : -pw * 0.08) - gapX * 0.5;
+        for (var col = -1; x0 + col * stepX < W + stepX; col++) {
+          drawPanel(x0 + col * stepX, y0, scale);
         }
       }
-
-      offCtx.putImageData(imageData, 0, 0);
-
-      // Scale up to full canvas with smoothing for soft blend
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(offCanvas, 0, 0, W, H);
-
-      requestAnimationFrame(frame);
     }
 
+    function drawPanel(ox, oy, s) {
+      // No panel outline: tiled, the rectangles read as a box grid.
+      // The hole pattern alone identifies the drawing.
+
+      for (var i = 0; i < HOLES.length; i++) {
+        var h = HOLES[i];
+        var x = ox + h[0] * s, y = oy + h[1] * s, r = h[2] * s;
+        if (x < -r * 4 || x > W + r * 4 || y < -r * 4 || y > H + r * 4) continue;
+
+        if (h[3] === 0) {
+          // Jack: hole + the nut footprint that has to clear its neighbour.
+          ctx.strokeStyle = 'rgba(91,192,190,0.07)';
+          ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.stroke();
+          ctx.strokeStyle = 'rgba(91,192,190,0.028)';
+          ctx.beginPath(); ctx.arc(x, y, r * 1.85, 0, 6.2832); ctx.stroke();
+        } else {
+          // Knob: shaft hole + the swept arc the skirt travels through.
+          ctx.strokeStyle = 'rgba(232,168,53,0.075)';
+          ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.stroke();
+          ctx.strokeStyle = 'rgba(232,168,53,0.03)';
+          ctx.setLineDash([r * 0.18, r * 0.3]);
+          ctx.beginPath(); ctx.arc(x, y, r * 1.32, -2.62, 2.62); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+    }
+
+    function onScroll() {
+      scroll = window.scrollY || window.pageYOffset || 0;
+      if (raf) return;
+      raf = requestAnimationFrame(function(){ raf = null; draw(); });
+    }
+
+    // Static unless you move: no per-frame cost while the page sits still.
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.removeEventListener('scroll', onScroll);
+    }
     resize();
-    frame();
-    var rt;
-    window.addEventListener('resize', function() {
-      clearTimeout(rt);
-      rt = setTimeout(resize, 200);
-    });
   })();
   </script>
 
@@ -217,10 +176,11 @@
 
       <!-- ~~~~~ Synthesis & Instruments ~~~~~ -->
       <h3 class="project-category reveal">Synthesis &amp; Instruments</h3>
-      <div class="projects-grid reveal-children">
+      <div class="projects-grid projects-grid--has-lead reveal-children">
 
         <!-- The Gateless Gate -->
-        <article class="project-card">
+        <article class="project-card project-card--lead">
+          <div class="lead-col lead-col--media">
           <div class="project-header">
             <h3 class="project-title">The Gateless Gate</h3>
             <span class="project-status status-active">Active R&amp;D / Patent Pending</span>
@@ -229,6 +189,8 @@
           <div class="project-image">
             <img src="images/screenshots/gateless-gate-panel.png" alt="The Gateless Gate — illuminated front panel" loading="lazy">
           </div>
+          </div>
+          <div class="lead-col lead-col--text">
           <div class="project-diagram">
             <img src="diagrams/gateless-gate.png" alt="The Gateless Gate FPGA architecture" loading="lazy">
           </div>
@@ -267,6 +229,8 @@
             <span class="tag">3D Printing</span>
             <span class="tag">Panel Design</span>
             <span class="tag">Mixed-Signal</span>
+          </div>
+        
           </div>
         </article>
 

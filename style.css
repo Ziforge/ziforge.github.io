@@ -1082,3 +1082,417 @@ footer p {
     text-align: left;
   }
 }
+
+/* ============================================
+   PROJECTS — editorial rebuild
+   Scoped to #projects so it can be compared
+   against the untouched sections below it.
+   ============================================ */
+
+/* 1. Stop nesting identical boxes. The section was a bordered,
+      rounded, blurred card containing bordered rounded cards
+      containing bordered rounded images — three levels of the
+      same chrome, which flattens everything to equal importance. */
+#projects > .container {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0) 0,
+    rgba(10, 10, 10, 0.88) 5rem,
+    rgba(10, 10, 10, 0.88) calc(100% - 5rem),
+    rgba(10, 10, 10, 0) 100%
+  );
+  border: none;
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 4rem 2rem 6rem;
+  max-width: 1240px;
+}
+
+/* 2. Section head: the number sits in the margin, the rule runs
+      the full measure instead of being a 60px stub. */
+#projects .section-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 1.5rem;
+  margin-bottom: 4.5rem;
+}
+
+#projects .section-label {
+  grid-row: 1;
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+}
+
+#projects .section-title {
+  grid-row: 1;
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+#projects .section-rule {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 1px;
+  background: var(--border-light);
+  margin-top: 1.75rem;
+}
+
+/* 3. Category markers: a hairline that runs out to the full width,
+      label hung on the left. No box. */
+#projects .project-category {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 1.25rem;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin: 6rem 0 2.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  color: var(--text-secondary);
+}
+
+#projects .project-category::after {
+  content: '';
+  height: 1px;
+  background: var(--border);
+}
+
+#projects .project-category:first-of-type {
+  margin-top: 0;
+}
+
+/* 4. A real grid with a rhythm. Rows alternate 7|5 and 4|4|4, so
+      adjacent projects are deliberately unequal — the layout ranks
+      them instead of treating 41 projects as 41 identical tiles. */
+#projects .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 2.5rem;
+  row-gap: 4.5rem;
+  margin-bottom: 0;
+  align-items: start;
+}
+
+#projects .projects-grid > .project-card { grid-column: span 4; }
+#projects .projects-grid > .project-card:nth-child(5n + 1) { grid-column: span 7; }
+#projects .projects-grid > .project-card:nth-child(5n + 2) { grid-column: span 5; }
+
+/* 5. The flagship gets the full measure and a two-column interior. */
+#projects .project-card--lead {
+  grid-column: 1 / -1 !important;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: 3.5rem;
+  padding-bottom: 5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+#projects .project-card--lead .project-header,
+#projects .project-card--lead .project-context,
+#projects .project-card--lead .project-image {
+  grid-column: 1;
+}
+
+#projects .project-card--lead .project-desc,
+#projects .project-card--lead .project-diagram,
+#projects .project-card--lead .project-innovation,
+#projects .project-card--lead .project-tags {
+  grid-column: 2;
+}
+
+#projects .project-card--lead .project-title { font-size: clamp(1.75rem, 3.2vw, 2.75rem); }
+#projects .project-card--lead .project-image { margin-top: 1.5rem; }
+
+/* 6. Cards stop being boxes. A hairline and whitespace do the
+      separating; hover marks the active one with a rule, not a lift. */
+#projects .project-card {
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid var(--border);
+  padding: 1.75rem 0 0;
+  overflow: visible;
+  transition: border-color 0.25s ease;
+}
+
+#projects .project-card::before { content: none; }
+
+#projects .project-card:hover {
+  background: none;
+  transform: none;
+  border-top-color: var(--accent);
+}
+
+#projects .project-card .card-spotlight { display: none; }
+
+/* 7. Header: title and status stack. The status pill was a
+      nowrap / flex-shrink:0 element inside overflow:hidden, so
+      "Active R&D / Patent Pending" was clipping out of the card
+      at 1440px. It's now a tracked label with a status dot. */
+#projects .project-header {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+#projects .project-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+#projects .projects-grid > .project-card:nth-child(5n + 1) .project-title,
+#projects .projects-grid > .project-card:nth-child(5n + 2) .project-title {
+  font-size: 1.6rem;
+}
+
+#projects .project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none !important;
+  border: none !important;
+  border-radius: 0;
+  padding: 0;
+  white-space: normal;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-dim) !important;
+}
+
+#projects .project-status::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+#projects .status-active   { color: var(--accent) !important; }
+#projects .status-completed { color: var(--cyan) !important; }
+#projects .status-dev      { color: #b8a0d8 !important; }
+#projects .status-pro      { color: #7dba7d !important; }
+#projects .status-research { color: var(--text-dim) !important; }
+
+#projects .project-context {
+  margin: 0.75rem 0 1.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+/* 8. Media sits flush in its column — no frame around a frame. */
+#projects .project-image,
+#projects .project-diagram {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+
+#projects .project-image img,
+#projects .project-diagram img,
+#projects .project-diagram svg {
+  border-radius: 2px;
+}
+
+/* 9. Body copy: narrower measure, and the smallest tier goes dimmer
+      so a dense column doesn't read as 41 paragraphs of equal weight. */
+#projects .project-desc {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  max-width: 62ch;
+  margin-bottom: 1rem;
+}
+
+#projects .projects-grid > .project-card:nth-child(5n + 3) .project-desc,
+#projects .projects-grid > .project-card:nth-child(5n + 4) .project-desc,
+#projects .projects-grid > .project-card:nth-child(5n + 5) .project-desc {
+  font-size: 0.84rem;
+  color: var(--text-dim);
+}
+
+#projects .project-innovation {
+  background: none;
+  border-left: 1px solid var(--accent);
+  border-radius: 0;
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  margin: 1.5rem 0;
+}
+
+#projects .project-innovation p { font-size: 0.84rem; color: var(--text-secondary); }
+#projects .project-innovation strong { color: var(--accent); font-weight: 500; }
+
+/* 10. Tags: text, not chips. */
+#projects .project-tags {
+  gap: 0 1rem;
+  margin-top: 1.25rem;
+}
+
+#projects .tag {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+#projects .tag::before { content: '· '; opacity: 0.45; }
+#projects .project-tags .tag:first-child::before { content: none; }
+
+@media (max-width: 900px) {
+  #projects .projects-grid > .project-card,
+  #projects .projects-grid > .project-card:nth-child(5n + 1),
+  #projects .projects-grid > .project-card:nth-child(5n + 2) {
+    grid-column: 1 / -1;
+  }
+  #projects .project-card--lead {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+  #projects .project-card--lead .project-desc,
+  #projects .project-card--lead .project-diagram,
+  #projects .project-card--lead .project-innovation,
+  #projects .project-card--lead .project-tags { grid-column: 1; }
+  #projects > .container { padding: 3rem 1.25rem 4rem; }
+  #projects .projects-grid { row-gap: 3rem; }
+}
+
+/* --- Projects: corrections from the first render --- */
+
+/* The first row of each category sat directly under the category rule,
+   giving two parallel hairlines ~50px apart. Suppress the card rule there. */
+#projects .projects-grid > .project-card:nth-child(-n + 2) {
+  border-top: none;
+  padding-top: 0;
+}
+
+#projects .project-card--lead {
+  border-top: none !important;
+  padding-top: 0;
+}
+
+/* Several figures (training flows, block diagrams) are exported on white.
+   Unframed, they punched holes in the dark page. They get a flat mat —
+   a ground for the figure to sit on, not another bordered card. */
+#projects .project-diagram {
+  background: rgba(255, 255, 255, 0.025);
+  padding: 1rem;
+}
+
+#projects .project-diagram img,
+#projects .project-diagram svg {
+  border-radius: 0;
+  mix-blend-mode: normal;
+}
+
+/* Photographs and UI screenshots are already dark — they stay flush. */
+#projects .project-image {
+  background: none;
+  padding: 0;
+}
+
+/* Lead card: two independent columns. The earlier flat-child version
+   row-locked the diagram against the panel photo, stretching its mat
+   to the photo's height and opening a 360px void. */
+#projects .project-card--lead {
+  align-items: start;
+}
+
+#projects .lead-col {
+  min-width: 0;
+}
+
+#projects .lead-col--media { grid-column: 1; }
+#projects .lead-col--text  { grid-column: 2; }
+
+#projects .lead-col--text .project-desc { max-width: none; }
+
+/* The lead card consumes a full row, which pushed the 7|5 / 4|4|4
+   rhythm off by one in its grid — the row under it came out 5+4 with
+   three columns stranded. That grid's rhythm starts one child later. */
+#projects .projects-grid--has-lead > .project-card:nth-child(5n + 1),
+#projects .projects-grid--has-lead > .project-card:nth-child(5n + 2) {
+  grid-column: span 4;
+}
+
+#projects .projects-grid--has-lead > .project-card:nth-child(5n + 2) { grid-column: span 7; }
+#projects .projects-grid--has-lead > .project-card:nth-child(5n + 3) { grid-column: span 5; }
+
+#projects .projects-grid--has-lead > .project-card:nth-child(5n + 2) .project-title,
+#projects .projects-grid--has-lead > .project-card:nth-child(5n + 3) .project-title {
+  font-size: 1.6rem;
+}
+
+#projects .projects-grid--has-lead > .project-card:nth-child(5n + 1) .project-title {
+  font-size: 1.35rem;
+}
+
+#projects .projects-grid--has-lead > .project-card:nth-child(5n + 4) .project-desc,
+#projects .projects-grid--has-lead > .project-card:nth-child(5n + 5) .project-desc,
+#projects .projects-grid--has-lead > .project-card:nth-child(5n + 1) .project-desc {
+  font-size: 0.84rem;
+  color: var(--text-dim);
+}
+
+#projects .projects-grid--has-lead > .project-card:nth-child(5n + 2) .project-desc,
+#projects .projects-grid--has-lead > .project-card:nth-child(5n + 3) .project-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* First row under the category rule is children 1-3 here (lead + 7|5). */
+#projects .projects-grid--has-lead > .project-card:nth-child(-n + 3) {
+  border-top: none;
+  padding-top: 0;
+}
+
+@media (max-width: 900px) {
+  /* The lead collapses to one column, so column 2 no longer exists —
+     without this the text column spawned an implicit second column
+     and pushed the page 66px wider than the viewport at 400px. */
+  #projects .lead-col--media,
+  #projects .lead-col--text {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Twelve columns with a 2.5rem gap carry 440px of gutter regardless of
+     how narrow the columns get — that alone overflowed a 400px viewport.
+     Collapse to a single track below the breakpoint. */
+  #projects .projects-grid {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  /* The --has-lead span rules are more specific than the generic mobile
+     collapse and sit later in the file, so they kept their 7/5/4 spans
+     inside a single-track grid — which spawned implicit columns and
+     squeezed the lead card down to 127px. Collapse them by name. */
+  #projects .projects-grid--has-lead > .project-card,
+  #projects .projects-grid--has-lead > .project-card:nth-child(5n + 1),
+  #projects .projects-grid--has-lead > .project-card:nth-child(5n + 2),
+  #projects .projects-grid--has-lead > .project-card:nth-child(5n + 3) {
+    grid-column: 1 / -1;
+  }
+
+  #projects .project-card--lead {
+    grid-column: 1 / -1 !important;
+  }
+}
