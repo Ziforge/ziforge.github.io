@@ -9,18 +9,21 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Styles -->
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="litho.css">
   <link rel="stylesheet" href="style.css">
 
   <!-- Favicon (replace with your own) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2316150f'/><path d='M16 6v20M6 16h20' stroke='%23ff7477' stroke-width='2'/></svg>">
 </head>
 <body>
 
   <!-- Background canvas -->
   <canvas id="bg-canvas"></canvas>
+  <div class="stock-grain"></div>
   <script>
   /* Background: the real drilling drawing for The Gateless Gate front panel.
      34HP x 3U (172.72 x 128.5 mm). Hole centres below are the actual
@@ -80,17 +83,20 @@
 
         if (h[3] === 0) {
           // Jack: hole + the nut footprint that has to clear its neighbour.
-          ctx.strokeStyle = 'rgba(91,192,190,0.07)';
+          // Plate 1 is the structure plate and prints in register.
+          ctx.strokeStyle = 'rgba(239,237,230,0.07)';
           ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.stroke();
-          ctx.strokeStyle = 'rgba(91,192,190,0.028)';
+          ctx.strokeStyle = 'rgba(239,237,230,0.028)';
           ctx.beginPath(); ctx.arc(x, y, r * 1.85, 0, 6.2832); ctx.stroke();
         } else {
-          // Knob: shaft hole + the swept arc the skirt travels through.
-          ctx.strokeStyle = 'rgba(232,168,53,0.075)';
-          ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.stroke();
-          ctx.strokeStyle = 'rgba(232,168,53,0.03)';
+          // Knob: shaft hole on plate 3, swept skirt arc on plate 2.
+          // Both land off register by their plate's constant offset,
+          // the same values the poster's press uses.
+          ctx.strokeStyle = 'rgba(255,116,119,0.075)';
+          ctx.beginPath(); ctx.arc(x - 1.8, y + 2.2, r, 0, 6.2832); ctx.stroke();
+          ctx.strokeStyle = 'rgba(164,220,48,0.032)';
           ctx.setLineDash([r * 0.18, r * 0.3]);
-          ctx.beginPath(); ctx.arc(x, y, r * 1.32, -2.62, 2.62); ctx.stroke();
+          ctx.beginPath(); ctx.arc(x + 2.4, y - 1.6, r * 1.32, -2.62, 2.62); ctx.stroke();
           ctx.setLineDash([]);
         }
       }
@@ -116,7 +122,7 @@
   <!-- ==================== NAVIGATION ==================== -->
   <nav>
     <div class="container">
-      <a href="#hero" class="nav-logo">ziforge<span>_</span></a>
+      <a href="#hero" class="nav-logo">Ziforge<span class="regmark" aria-hidden="true"></span></a>
       <ul class="nav-links">
         <li><a href="#projects">projects</a></li>
         <li><a href="#skills">skills</a></li>
@@ -141,7 +147,7 @@
     <div class="container">
       <div class="hero-split">
         <div class="hero-content">
-          <p class="hero-greeting">// hello world</p>
+          <p class="hero-greeting data-line">Copenhagen · FPGA audio · DSP · instrument design</p>
           <h1 class="hero-name">George Howard Redpath</h1>
           <p class="hero-tagline">
             FPGA Audio<span class="separator">|</span>Physical Models<span class="separator">|</span>Virtual Analog<span class="separator">|</span>Machine Learning<span class="separator">|</span>Acoustics<span class="separator">|</span>DSP
@@ -169,7 +175,7 @@
   <section id="projects">
     <div class="container">
       <div class="section-header reveal">
-        <p class="section-label">// 01</p>
+        <p class="section-label data-line">01</p>
         <h2 class="section-title">Projects</h2>
         <hr class="section-rule">
       </div>
@@ -1107,7 +1113,7 @@
   <section id="skills">
     <div class="container">
       <div class="section-header reveal">
-        <p class="section-label">// 02</p>
+        <p class="section-label data-line">02</p>
         <h2 class="section-title">Technical Skills</h2>
         <hr class="section-rule">
       </div>
@@ -1214,7 +1220,7 @@
   <section id="experience">
     <div class="container">
       <div class="section-header reveal">
-        <p class="section-label">// 03</p>
+        <p class="section-label data-line">03</p>
         <h2 class="section-title">Experience</h2>
         <hr class="section-rule">
       </div>
@@ -1324,7 +1330,7 @@
   <section id="education">
     <div class="container">
       <div class="section-header reveal">
-        <p class="section-label">// 04</p>
+        <p class="section-label data-line">04</p>
         <h2 class="section-title">Education</h2>
         <hr class="section-rule">
       </div>
@@ -1362,7 +1368,7 @@
   <section id="publications">
     <div class="container">
       <div class="section-header reveal">
-        <p class="section-label">// 05</p>
+        <p class="section-label data-line">05</p>
         <h2 class="section-title">Publications &amp; Talks</h2>
         <hr class="section-rule">
       </div>
@@ -1536,7 +1542,7 @@
   <section id="contact">
     <div class="container">
       <div class="section-header reveal">
-        <p class="section-label">// 06</p>
+        <p class="section-label data-line">06</p>
         <h2 class="section-title">Contact</h2>
         <hr class="section-rule">
       </div>

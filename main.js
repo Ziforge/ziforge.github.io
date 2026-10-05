@@ -479,9 +479,5 @@
     // initBackground — handled by inline script
     initSmoothScroll();
     initScrollProgress();
-    initHeroDecode();
-    initCardEffects();
-    initTerminalDecode();
-    initMagneticTags();
   });
 })();
