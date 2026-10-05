@@ -1,0 +1,198 @@
+/* ============================================================
+   ZIFORGE — DESIGN TOKENS
+   A three-plate riso system, ported from the-mult-poster.
+
+   Values here are not invented. They are lifted from
+   Projects/the-mult-poster/riso.frag — the same inks, the same
+   six-step ladder, the same per-plate registration offsets,
+   screen angles and cell sizes. The poster prints them on warm
+   paper; this prints them on graphite.
+
+   This file is the single source of truth. Nothing else may
+   declare a raw colour, size or spacing value. If you need one
+   that isn't here, add it here first.
+   ============================================================ */
+
+:root {
+
+  /* ---- 1. THE SHEET ---------------------------------------
+     The poster's ground is warm paper. Inverted to graphite:
+     warm near-black at the same hue, so the inks sit on it the
+     way they sit on the stock. (To print on paper instead, see
+     the [data-stock="paper"] block at the foot of this file —
+     it is the only thing that needs to change.) */
+  --sheet:          #16150f;
+  --sheet-raised:   #1e1c16;
+  --sheet-recessed: #100f0b;
+
+  /* ---- 2. THE DRUMS ---------------------------------------
+     "A riso has no palette. It has drums, each laying one
+     TRANSLUCENT ink." — riso.frag:3
+
+     Three plates. There is no fourth. If something must stand
+     apart and all three are spoken for, change its WEIGHT or
+     SIZE, not its colour. */
+
+  /* Plate 1 — structure. Carries all type and detail.
+     On paper this plate is black (#444); on graphite it is the
+     paper itself, so the stock becomes the ink. */
+  --plate-1:    #efede6;
+  --plate-1-70: #b4b1aa;
+  --plate-1-50: #87847e;
+  --plate-1-30: #5a5853;
+  --plate-1-15: #3a3933;
+  --plate-1-08: #2a2923;
+
+  /* Plate 2 — fluorescent green #A4DC30. Coarse, visible
+     texture. Tints only: never type, never above step 0.30,
+     or the page starts shouting. */
+  --plate-2:    #a4dc30;
+  --plate-2-30: rgba(164, 220, 48, 0.30);
+  --plate-2-15: rgba(164, 220, 48, 0.15);
+  --plate-2-08: rgba(164, 220, 48, 0.08);
+
+  /* Plate 3 — fluorescent orange #FF7477. The accent. Full
+     strength is reserved for marks small enough to count:
+     registration crosshairs, one number, a rule. */
+  --plate-3:    #ff7477;
+  --plate-3-70: rgba(255, 116, 119, 0.70);
+  --plate-3-50: rgba(255, 116, 119, 0.50);
+  --plate-3-30: rgba(255, 116, 119, 0.30);
+  --plate-3-15: rgba(255, 116, 119, 0.15);
+  --plate-3-08: rgba(255, 116, 119, 0.08);
+
+  /* Overprint — two translucent inks laid over each other. In
+     three-colour work this is the only extra hue you get free. */
+  --overprint-21: #6b6a3a;   /* plate 2 over plate 1 */
+  --overprint-31: #8a5a4a;   /* plate 3 over plate 1 */
+
+  /* ---- 3. THE INK LADDER ----------------------------------
+     "Every value on the sheet is one of six steps ... A
+     countable palette you can chart and compose with beats an
+     infinite one that averages into mud." — riso.frag:66
+
+     These are the ONLY opacity values permitted anywhere in
+     this codebase. 0.15 is the floor: below ~20% the machine
+     lays visible lines of dots instead of a tint. */
+  --step-0: 0;
+  --step-1: 0.15;
+  --step-2: 0.30;
+  --step-3: 0.50;
+  --step-4: 0.70;
+  --step-5: 1;
+
+  --cover-cap: 0.75;    /* max area coverage per plate, a press limit */
+
+  /* ---- 4. SCREENS -----------------------------------------
+     "Angle and cell size differ per plate, which separates the
+     inks by TEXTURE as well as by hue — three drums then read
+     as more than three colours." — riso.frag:122
+
+     BK fine and GN coarse differ by 4x: the threshold at which
+     frequency contrast reads as a decision, not an accident.
+     Cell sizes scaled from the poster's 1080px sheet to screen. */
+  --screen-1-angle: 45deg;   --screen-1-cell: 2px;    /* fine, type      */
+  --screen-2-angle: 75deg;   --screen-2-cell: 8px;    /* coarse, texture */
+  --screen-3-angle: 0deg;    --screen-3-cell: 2px;    /* stochastic      */
+
+  /* ---- 5. REGISTRATION ------------------------------------
+     "Each pass lands slightly out of true. Constant per plate —
+     the paper fed a fraction off, not per-pixel noise."
+     — riso.frag:31. Offsets are the poster's, verbatim. */
+  --reg-1-x:  0px;      --reg-1-y:  0px;
+  --reg-2-x:  2.4px;    --reg-2-y: -1.6px;
+  --reg-3-x: -1.8px;    --reg-3-y:  2.2px;
+
+  /* ---- 6. TYPE --------------------------------------------
+     The poster sets display in a heavy grotesque and keeps mono
+     for the one technical data line. Same rule here: mono is
+     for DATA ONLY — measurements, coordinates, part numbers.
+     Mono used for headings is what made this site read as a
+     terminal instead of a printed object. */
+  --face-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --face-text:    'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --face-data:    'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+
+  --size-xs:   0.6875rem;
+  --size-sm:   0.8125rem;
+  --size-base: 0.9375rem;
+  --size-md:   1.125rem;
+  --size-lg:   1.5rem;
+  --size-xl:   2rem;
+  --size-2xl:  clamp(2.5rem, 5vw, 3.75rem);
+  --size-3xl:  clamp(3rem, 8vw, 6rem);
+
+  --weight-display: 700;
+  --weight-bold:    600;
+  --weight-body:    400;
+
+  --leading-tight: 0.95;
+  --leading-snug:  1.3;
+  --leading-body:  1.6;
+
+  --track-display: -0.03em;
+  --track-body:     0;
+  --track-data:     0.06em;
+
+  --measure: 68ch;
+
+  /* ---- 7. SPACE -------------------------------------------
+     The poster is built on a 34px perforation pitch
+     (riso.frag:64). Kept as the base module. */
+  --pitch: 34px;
+
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs:  0.75rem;
+  --space-sm:  1rem;
+  --space-md:  1.5rem;
+  --space-lg:  2.5rem;
+  --space-xl:  4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 9rem;
+
+  /* ---- 8. RULES -------------------------------------------
+     No radii. A printed sheet has no rounded corners. */
+  --rule-hair:  1px;
+  --rule-heavy: 3px;
+  --radius:     0;
+
+  /* ---- 9. MOTION ------------------------------------------
+     Print doesn't animate. Transitions only keep state changes
+     from being jarring. */
+  --ease:     cubic-bezier(0.2, 0, 0.1, 1);
+  --duration: 160ms;
+
+  /* ---- 10. SHEET GEOMETRY --------------------------------- */
+  --measure-page: 1240px;
+  --gutter:       2.5rem;
+  --margin:       2rem;
+  --grain:        0.04;
+}
+
+/* ---- ALTERNATE STOCK ---------------------------------------
+   The poster's own ground. Flipping the site to paper is this
+   block and nothing else — set data-stock="paper" on <html>. */
+[data-stock="paper"] {
+  --sheet:          #efede6;
+  --sheet-raised:   #e4e1d8;
+  --sheet-recessed: #f6f4ef;
+
+  --plate-1:    #444444;
+  --plate-1-70: #6d6d6d;
+  --plate-1-50: #8f8e8a;
+  --plate-1-30: #b2b1ab;
+  --plate-1-15: #d0cec7;
+  --plate-1-08: #e0ded6;
+
+  --overprint-21: #7d8a2a;
+  --overprint-31: #a85a4a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+    --reg-2-x: 0px; --reg-2-y: 0px;
+    --reg-3-x: 0px; --reg-3-y: 0px;
+  }
+}

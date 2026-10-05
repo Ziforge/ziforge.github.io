@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ziforge — Press Specification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="litho.css">
+<style>
+  *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--sheet);
+    color: var(--plate-1);
+    font-family: var(--face-text);
+    font-size: var(--size-base);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  .sheet { max-width: var(--measure-page); margin: 0 auto; padding: var(--space-2xl) var(--margin) var(--space-3xl); position: relative; z-index: 5; }
+
+  h1 { font-family: var(--face-display); font-size: var(--size-3xl); font-weight: var(--weight-display);
+       line-height: var(--leading-tight); letter-spacing: var(--track-display); text-transform: uppercase; }
+  h2 { font-family: var(--face-display); font-size: var(--size-xl); font-weight: var(--weight-display);
+       line-height: var(--leading-tight); letter-spacing: var(--track-display); text-transform: uppercase; }
+  h3 { font-family: var(--face-text); font-size: var(--size-base); font-weight: var(--weight-bold); }
+
+  section { margin-top: var(--space-2xl); }
+  .sec-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
+  .sec-head .rule { height: 1px; }
+
+  .grid { display: grid; gap: var(--space-md); }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 760px) { .g3 { grid-template-columns: repeat(2, 1fr); } }
+  .g6 { grid-template-columns: repeat(auto-fit, minmax(110px,1fr)); }
+
+  .swatch { height: 76px; display: flex; align-items: flex-end; padding: var(--space-2xs); }
+  .spec { margin-top: var(--space-2xs); }
+  .spec b { display: block; font-size: var(--size-sm); font-weight: var(--weight-bold); }
+  .note { color: var(--plate-1-50); font-size: var(--size-sm); max-width: var(--measure); }
+  .cap { color: var(--plate-1-50); }
+
+  .demo { background: var(--sheet-raised); padding: var(--space-lg); }
+  .ladder-cell { height: 64px; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--size-sm); }
+  th,td { text-align: left; padding: var(--space-2xs) var(--space-sm) var(--space-2xs) 0; border-bottom: 1px solid var(--plate-1-08); vertical-align: top; }
+  th { font-weight: var(--weight-bold); color: var(--plate-1-70); font-size: var(--size-xs);
+       text-transform: uppercase; letter-spacing: var(--track-data); }
+  code { font-family: var(--face-data); font-size: var(--size-xs); color: var(--plate-3); }
+</style>
+</head>
+<body>
+<div class="stock-grain"></div>
+<div class="sheet">
+
+  <header>
+    <div style="display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-md)">
+      <span class="regmark"></span>
+      <span class="data-line">Press specification · 3 plates · 6 steps</span>
+    </div>
+    <h1 class="reg">Graphite<br>&amp; Fluorescent</h1>
+    <p class="note" style="margin-top:var(--space-md)">
+      The ink system from <b>the-mult-poster</b>, printed on graphite instead of paper.
+      Same three drums, same six-step ladder, same per-plate registration offsets and
+      screen angles — lifted from <code>riso.frag</code>, not re-invented.
+      Every value on this page comes from <code>tokens.css</code>; nothing else in the
+      codebase declares a raw colour.
+    </p>
+    <div class="control-strip" style="margin-top:var(--space-lg)">
+      <span class="s0"></span><span class="s1"></span><span class="s2"></span>
+      <span class="s3"></span><span class="s4"></span><span class="s5"></span>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="regmark"></span><hr class="rule"><span class="data-line">01 · Drums</span></div>
+    <h2>Three plates</h2>
+    <p class="note" style="margin:var(--space-sm) 0 var(--space-lg)">
+      “A riso has no palette. It has drums, each laying one translucent ink.”
+      Plate 1 carries every piece of type. Plate 2 is texture only — never type, never
+      above step 2. Plate 3 is the accent; full strength is reserved for marks small
+      enough to count.
+    </p>
+    <div class="grid g3">
+      <div>
+        <div class="swatch" style="background:var(--plate-1)"></div>
+        <div class="spec"><b>Plate 1 — structure</b><span class="data-line">#EFEDE6 · 45° · 2px cell</span></div>
+      </div>
+      <div>
+        <div class="swatch" style="background:var(--plate-2)"></div>
+        <div class="spec"><b>Plate 2 — fl. green</b><span class="data-line">#A4DC30 · 75° · 8px cell</span></div>
+      </div>
+      <div>
+        <div class="swatch" style="background:var(--plate-3)"></div>
+        <div class="spec"><b>Plate 3 — fl. orange</b><span class="data-line">#FF7477 · stochastic</span></div>
+      </div>
+      <div>
+        <div class="swatch" style="background:var(--sheet);outline:1px solid var(--plate-1-15);outline-offset:-1px"></div>
+        <div class="spec"><b>Sheet</b><span class="data-line">#16150F · the stock</span></div>
+      </div>
+      <div>
+        <div class="swatch" style="background:var(--overprint-21)"></div>
+        <div class="spec"><b>Overprint 2+1</b><span class="data-line">free third hue</span></div>
+      </div>
+      <div>
+        <div class="swatch" style="background:var(--overprint-31)"></div>
+        <div class="spec"><b>Overprint 3+1</b><span class="data-line">free fourth hue</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="regmark"></span><hr class="rule"><span class="data-line">02 · Ladder</span></div>
+    <h2>Six steps, no others</h2>
+    <p class="note" style="margin:var(--space-sm) 0 var(--space-lg)">
+      “A countable palette you can chart and compose with beats an infinite one that
+      averages into mud.” These are the only opacity values permitted in the codebase.
+      0.15 is the floor — below roughly 20% the machine lays visible lines of dots
+      rather than a tint.
+    </p>
+    <div class="grid g6">
+      <div><div class="ladder-cell" style="background:var(--plate-1-08)"></div><div class="spec"><span class="data-line">0.00</span></div></div>
+      <div><div class="ladder-cell" style="background:var(--plate-1-15)"></div><div class="spec"><span class="data-line">0.15</span></div></div>
+      <div><div class="ladder-cell" style="background:var(--plate-1-30)"></div><div class="spec"><span class="data-line">0.30</span></div></div>
+      <div><div class="ladder-cell" style="background:var(--plate-1-50)"></div><div class="spec"><span class="data-line">0.50</span></div></div>
+      <div><div class="ladder-cell" style="background:var(--plate-1-70)"></div><div class="spec"><span class="data-line">0.70</span></div></div>
+      <div><div class="ladder-cell" style="background:var(--plate-1)"></div><div class="spec"><span class="data-line">1.00</span></div></div>
+    </div>
+    <div class="grid g6" style="margin-top:var(--space-md)">
+      <div><div class="ladder-cell" style="background:var(--plate-3-08)"></div></div>
+      <div><div class="ladder-cell" style="background:var(--plate-3-15)"></div></div>
+      <div><div class="ladder-cell" style="background:var(--plate-3-30)"></div></div>
+      <div><div class="ladder-cell" style="background:var(--plate-3-50)"></div></div>
+      <div><div class="ladder-cell" style="background:var(--plate-3-70)"></div></div>
+      <div><div class="ladder-cell" style="background:var(--plate-3)"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="regmark"></span><hr class="rule"><span class="data-line">03 · Registration</span></div>
+    <h2 class="reg">Out of true</h2>
+    <p class="note" style="margin:var(--space-sm) 0 var(--space-lg)">
+      “Each pass lands slightly out of true. Constant per plate — the paper fed a
+      fraction off, not per-pixel noise.” Plate 2 lands up-and-right, plate 3
+      down-and-left, so the two ghosts fall on opposite sides of the structure plate.
+      Display type takes the full offset; anything smaller halves it, or the ghost
+      closes up and reads as blur rather than as a second pass.
+    </p>
+    <div class="grid g2">
+      <div class="demo"><h2 class="reg">Full offset</h2><div class="spec"><span class="data-line">.reg · +2.4,-1.6 / -1.8,+2.2</span></div></div>
+      <div class="demo"><h2 class="reg--half">Half offset</h2><div class="spec"><span class="data-line">.reg--half</span></div></div>
+      <div class="demo"><h2 class="reg--3">Orange only</h2><div class="spec"><span class="data-line">.reg--3</span></div></div>
+      <div class="demo"><h2>In register</h2><div class="spec"><span class="data-line">no class</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="regmark"></span><hr class="rule"><span class="data-line">04 · Screens</span></div>
+    <h2>Separated by texture</h2>
+    <p class="note" style="margin:var(--space-sm) 0 var(--space-lg)">
+      “Angle and cell size differ per plate, which separates the inks by texture as
+      well as by hue — three drums then read as more than three colours.” Plate 1 fine
+      and plate 2 coarse differ by 4×: the threshold at which frequency contrast reads
+      as a decision rather than an inconsistency.
+    </p>
+    <div class="grid g3">
+      <div class="demo screen" style="min-height:150px"><span class="data-line">Plate 1 · 45° · fine</span></div>
+      <div class="demo screen screen--2" style="min-height:150px"><span class="data-line">Plate 2 · 75° · coarse</span></div>
+      <div class="demo screen screen--3" style="min-height:150px"><span class="data-line">Plate 3 · stochastic</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="regmark"></span><hr class="rule"><span class="data-line">05 · Type</span></div>
+    <h2>Mono is for data</h2>
+    <p class="note" style="margin:var(--space-sm) 0 var(--space-lg)">
+      The poster sets display in a heavy grotesque and keeps mono for one technical
+      line. Same rule here. Mono earns its place by carrying measurements, coordinates
+      and part numbers — nothing else. Mono used for headings is precisely what made
+      the old site read as a terminal instead of a printed object.
+    </p>
+    <table>
+      <tr><th>Role</th><th>Face</th><th>Token</th><th>Specimen</th></tr>
+      <tr><td>Display</td><td>Archivo 700</td><td><code>--size-3xl</code></td>
+          <td style="font-family:var(--face-display);font-weight:700;font-size:1.6rem;text-transform:uppercase;letter-spacing:var(--track-display)">Gateless Gate</td></tr>
+      <tr><td>Section</td><td>Archivo 700</td><td><code>--size-xl</code></td>
+          <td style="font-family:var(--face-display);font-weight:700;font-size:1.2rem;text-transform:uppercase">Projects</td></tr>
+      <tr><td>Body</td><td>IBM Plex Sans 400</td><td><code>--size-base</code></td>
+          <td>An FPGA-based Eurorack modular platform.</td></tr>
+      <tr><td>Data</td><td>IBM Plex Mono 400</td><td><code>--size-xs</code></td>
+          <td class="data-line">172.72 × 128.5 mm · 34HP × 3U</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="regmark"></span><hr class="rule"><span class="data-line">06 · Furniture</span></div>
+    <h2>Press marks</h2>
+    <p class="note" style="margin:var(--space-sm) 0 var(--space-lg)">
+      Registration crosshairs and the density control strip are real furniture — the
+      marks a printer actually uses — so they belong at the sheet edge, not scattered
+      as ornament.
+    </p>
+    <div class="grid g2">
+      <div class="demo">
+        <div style="display:flex;gap:var(--space-md);align-items:center">
+          <span class="regmark"></span><span class="regmark regmark--ring"></span>
+          <span class="data-line">.regmark</span>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="control-strip control-strip--3">
+          <span class="s0"></span><span class="s1"></span><span class="s2"></span>
+          <span class="s3"></span><span class="s4"></span><span class="s5"></span>
+        </div>
+        <div class="spec"><span class="data-line">.control-strip--3</span></div>
+      </div>
+      <div class="demo"><hr class="rule-reg"><div class="spec"><span class="data-line">.rule-reg — off-register hairline</span></div></div>
+      <div class="demo"><hr class="rule rule--heavy"><div class="spec"><span class="data-line">.rule--heavy</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="regmark"></span><hr class="rule"><span class="data-line">07 · Rules of the system</span></div>
+    <h2>What not to do</h2>
+    <table style="margin-top:var(--space-md)">
+      <tr><th>Never</th><th>Because</th></tr>
+      <tr><td>A fourth colour</td><td>Three drums is the whole press. Change weight or size instead.</td></tr>
+      <tr><td>An opacity off the ladder</td><td>Six countable steps; anything between them averages into mud.</td></tr>
+      <tr><td>A gradient</td><td>Tone is dot density. A gradient is the glow this system exists to remove.</td></tr>
+      <tr><td>A border radius</td><td>A printed sheet has no rounded corners. <code>--radius: 0</code>.</td></tr>
+      <tr><td>Mono for headings</td><td>Mono carries data. Used as costume it reads as a terminal.</td></tr>
+      <tr><td>Plate 2 as type</td><td>Fluorescent green on graphite fails contrast. Texture only, ≤ step 2.</td></tr>
+      <tr><td>Registration over 3px</td><td>Past press tolerance it reads as a rendering bug.</td></tr>
+      <tr><td>Grain per component</td><td>One stock layer at the top level, or the tooth stacks and muddies.</td></tr>
+    </table>
+  </section>
+
+  <footer style="margin-top:var(--space-3xl)">
+    <hr class="rule">
+    <div style="display:flex;justify-content:space-between;gap:var(--space-md);margin-top:var(--space-sm);flex-wrap:wrap">
+      <span class="data-line">tokens.css · litho.css · 3 plates · 6 steps · 2 stocks</span>
+      <span class="data-line">derived from the-mult-poster/riso.frag</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

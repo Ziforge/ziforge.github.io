@@ -1,0 +1,173 @@
+/* ============================================================
+   ZIFORGE — PRESS PRIMITIVES
+   Built entirely from tokens.css. Declares no raw values.
+
+   Laid down in the order a press would: stock, screens,
+   registration, overprint, marks.
+   ============================================================ */
+
+/* ---- STOCK ------------------------------------------------
+   Paper tooth. One layer, at the top level, never per
+   component — grain stacks and muddies. */
+.stock-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: var(--grain);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- SCREENS ----------------------------------------------
+   Tone is dot density, never opacity fade. Each plate gets its
+   own angle AND cell size, so the inks separate by texture as
+   well as hue. Plate 1 fine / plate 2 coarse differ by 4x. */
+.screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;   /* the rotated screen layer is inset -60%; without
+                         this it escapes and tiles across the whole page */
+}
+
+.screen::before {
+  content: '';
+  position: absolute;
+  inset: -100%;   /* rotation needs headroom or the field clips to a parallelogram */
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle at center,
+    var(--plate-1-30) 0.5px, transparent 0.6px);
+  background-size: var(--screen-1-cell) var(--screen-1-cell);
+  transform: rotate(var(--screen-1-angle));
+}
+
+/* Plate 2 — coarse, visible, the one you can count. */
+.screen--2::before {
+  background-image: radial-gradient(circle at center,
+    var(--plate-2-30) 1.4px, transparent 1.6px);
+  background-size: var(--screen-2-cell) var(--screen-2-cell);
+  transform: rotate(var(--screen-2-angle));
+}
+
+/* Plate 3 — stochastic. No angle, so it cannot moire with
+   either screened plate; riso's grain touch is nearer blue
+   noise than a rotated halftone. */
+.screen--3::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.45  0 0 0 0 0.47  0 0 0 -1.4 0.7'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: auto;
+  transform: none;
+}
+
+/* ---- REGISTRATION -----------------------------------------
+   The signature. Each pass lands a constant fraction out of
+   true — the sheet fed slightly off, not per-pixel noise. The
+   offsets are the poster's: plate 2 up-right, plate 3 down-
+   left, so the two ghosts fall on opposite sides. */
+.reg {
+  text-shadow:
+    var(--reg-2-x) var(--reg-2-y) 0 var(--plate-2-30),
+    var(--reg-3-x) var(--reg-3-y) 0 var(--plate-3-30);
+}
+
+/* Display type takes the full offset; anything smaller halves
+   it, or the ghost closes up and just reads as blur. */
+.reg--half {
+  text-shadow:
+    calc(var(--reg-2-x) * 0.5) calc(var(--reg-2-y) * 0.5) 0 var(--plate-2-15),
+    calc(var(--reg-3-x) * 0.5) calc(var(--reg-3-y) * 0.5) 0 var(--plate-3-15);
+}
+
+/* Orange plate only — for marks that should sit off-register
+   without picking up the green. */
+.reg--3 {
+  text-shadow: var(--reg-3-x) var(--reg-3-y) 0 var(--plate-3-50);
+}
+
+/* A rule can miss register too. */
+.rule-reg {
+  position: relative;
+  border: none;
+  height: var(--rule-hair);
+  background: var(--plate-1-15);
+}
+
+.rule-reg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--plate-3-30);
+  transform: translate(var(--reg-3-x), var(--reg-3-y));
+}
+
+/* ---- OVERPRINT --------------------------------------------
+   Translucent inks multiply where they cross. */
+.overprint    { mix-blend-mode: multiply; }
+.overprint-21 { color: var(--overprint-21); }
+.overprint-31 { color: var(--overprint-31); }
+
+/* ---- RULES ------------------------------------------------ */
+.rule         { border: none; height: var(--rule-hair); background: var(--plate-1-15); margin: 0; }
+.rule--heavy  { height: var(--rule-heavy); background: var(--plate-1-30); }
+.rule--3      { background: var(--plate-3-50); }
+
+/* ---- PRESS MARKS ------------------------------------------
+   The crosshairs that line the plates up, and the control
+   strip a printer reads density off. Both are real furniture,
+   not ornament — they belong at the sheet edge. */
+.regmark {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.regmark::before,
+.regmark::after {
+  content: '';
+  position: absolute;
+  background: var(--plate-3);
+}
+
+.regmark::before { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+.regmark::after  { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
+
+.regmark--ring::before,
+.regmark--ring::after { opacity: var(--step-4); }
+
+/* Control strip: the ink ladder, printed. Each cell is one
+   step, so the strip doubles as the legend for the system. */
+.control-strip {
+  display: flex;
+  gap: 2px;
+  height: 7px;
+  width: 100%;
+}
+
+.control-strip span { flex: 1; }
+
+.control-strip .s0 { background: var(--plate-1-08); }
+.control-strip .s1 { background: var(--plate-1-15); }
+.control-strip .s2 { background: var(--plate-1-30); }
+.control-strip .s3 { background: var(--plate-1-50); }
+.control-strip .s4 { background: var(--plate-1-70); }
+.control-strip .s5 { background: var(--plate-1); }
+
+.control-strip--3 .s1 { background: var(--plate-3-15); }
+.control-strip--3 .s2 { background: var(--plate-3-30); }
+.control-strip--3 .s3 { background: var(--plate-3-50); }
+.control-strip--3 .s4 { background: var(--plate-3-70); }
+.control-strip--3 .s5 { background: var(--plate-3); }
+
+/* ---- DATA LINE --------------------------------------------
+   The poster's one mono line: "OSCILLATIONER F_CU · 210.0x106.7
+   MM · 1510 PADS · A3 · 3 PASS". Mono earns its place by
+   carrying measurements, and nothing else does. */
+.data-line {
+  font-family: var(--face-data);
+  font-size: var(--size-xs);
+  letter-spacing: var(--track-data);
+  color: var(--plate-1-50);
+  text-transform: uppercase;
+}
