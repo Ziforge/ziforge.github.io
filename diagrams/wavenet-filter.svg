@@ -25,28 +25,28 @@
   <polygon points="172,46 180,50 172,54" fill="#5a5853"/>
 
   <!-- Training Data -->
-  <rect x="180" y="20" width="110" height="60" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1"/>
-  <text x="235" y="42" text-anchor="middle" fill="#ff7477" class="detail">TRAINING DATA</text>
+  <rect x="180" y="20" width="110" height="60" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1"/>
+  <text x="235" y="42" text-anchor="middle" fill="#efede6" class="detail">TRAINING DATA</text>
   <text x="235" y="56" text-anchor="middle" fill="#b4b1aa" class="tiny">Sweep Captures</text>
   <text x="235" y="68" text-anchor="middle" fill="#b4b1aa" class="tiny">Parameter Space</text>
 
-  <line x1="290" y1="50" x2="330" y2="50" stroke="#ff7477" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <polygon points="327,46 335,50 327,54" fill="#ff7477"/>
+  <line x1="290" y1="50" x2="330" y2="50" stroke="#efede6" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="327,46 335,50 327,54" fill="#efede6"/>
 
   <!-- WaveNet Architecture -->
-  <rect x="335" y="10" width="220" height="130" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="2"/>
-  <text x="445" y="33" text-anchor="middle" fill="#ff7477" class="subtitle">NEURAL ARCHITECTURE</text>
-  <line x1="348" y1="40" x2="542" y2="40" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="335" y="10" width="220" height="130" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="2"/>
+  <text x="445" y="33" text-anchor="middle" fill="#efede6" class="subtitle">NEURAL ARCHITECTURE</text>
+  <line x1="348" y1="40" x2="542" y2="40" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
 
-  <rect x="350" y="48" width="90" height="35" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.3)" stroke-width="0.5"/>
+  <rect x="350" y="48" width="90" height="35" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.3)" stroke-width="0.5"/>
   <text x="395" y="63" text-anchor="middle" fill="#efede6" class="tiny">WaveNet</text>
   <text x="395" y="76" text-anchor="middle" fill="#b4b1aa" class="tiny">Dilated Causal Conv</text>
 
-  <rect x="450" y="48" width="90" height="35" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.3)" stroke-width="0.5"/>
+  <rect x="450" y="48" width="90" height="35" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.3)" stroke-width="0.5"/>
   <text x="495" y="63" text-anchor="middle" fill="#efede6" class="tiny">CNN</text>
   <text x="495" y="76" text-anchor="middle" fill="#b4b1aa" class="tiny">Residual Blocks</text>
 
-  <rect x="350" y="92" width="190" height="38" fill="rgba(255,116,119,0)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="350" y="92" width="190" height="38" fill="rgba(239,237,230,0)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="445" y="107" text-anchor="middle" fill="#efede6" class="detail">PyTorch Training</text>
   <text x="445" y="121" text-anchor="middle" fill="#b4b1aa" class="tiny">Nonlinear Behaviour Capture</text>
 

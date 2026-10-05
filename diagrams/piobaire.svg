@@ -20,9 +20,9 @@
   <text x="360" y="20" text-anchor="middle" fill="#5a5853" class="label">CHANTER SIGNAL PATH</text>
 
   <!-- Reed Excitation -->
-  <rect x="20" y="35" width="100" height="90" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="70" y="58" text-anchor="middle" fill="#ff7477" class="subtitle">REED</text>
-  <line x1="32" y1="66" x2="108" y2="66" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="20" y="35" width="100" height="90" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="70" y="58" text-anchor="middle" fill="#efede6" class="subtitle">REED</text>
+  <line x1="32" y1="66" x2="108" y2="66" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="70" y="82" text-anchor="middle" fill="#b4b1aa" class="tiny">Bernoulli</text>
   <text x="70" y="94" text-anchor="middle" fill="#b4b1aa" class="tiny">Pressure-Flow</text>
   <text x="70" y="106" text-anchor="middle" fill="#b4b1aa" class="tiny">Nonlinear</text>
@@ -32,12 +32,12 @@
   <polygon points="152,76 160,80 152,84" fill="#5a5853"/>
 
   <!-- Bore / Waveguide -->
-  <rect x="160" y="30" width="140" height="100" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="2"/>
-  <text x="230" y="53" text-anchor="middle" fill="#ff7477" class="subtitle">WAVEGUIDE BORE</text>
-  <line x1="172" y1="60" x2="288" y2="60" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="160" y="30" width="140" height="100" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="2"/>
+  <text x="230" y="53" text-anchor="middle" fill="#efede6" class="subtitle">WAVEGUIDE BORE</text>
+  <line x1="172" y1="60" x2="288" y2="60" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <!-- Bidirectional arrows inside -->
-  <line x1="180" y1="75" x2="280" y2="75" stroke="rgba(255,116,119,0.5)" stroke-width="1"/>
-  <polygon points="277,72 283,75 277,78" fill="rgba(255,116,119,0.5)"/>
+  <line x1="180" y1="75" x2="280" y2="75" stroke="rgba(239,237,230,0.5)" stroke-width="1"/>
+  <polygon points="277,72 283,75 277,78" fill="rgba(239,237,230,0.5)"/>
   <line x1="280" y1="85" x2="180" y2="85" stroke="rgba(239,237,230,0.5)" stroke-width="1"/>
   <polygon points="183,82 177,85 183,88" fill="rgba(239,237,230,0.5)"/>
   <text x="230" y="103" text-anchor="middle" fill="#b4b1aa" class="tiny">5 Bore Profiles</text>
@@ -68,23 +68,23 @@
   <text x="560" y="102" text-anchor="middle" fill="#b4b1aa" class="tiny">Radiation</text>
 
   <!-- Arrow to GPU -->
-  <line x1="600" y1="80" x2="630" y2="80" stroke="#ff7477" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <polygon points="627,76 635,80 627,84" fill="#ff7477"/>
+  <line x1="600" y1="80" x2="630" y2="80" stroke="#efede6" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="627,76 635,80 627,84" fill="#efede6"/>
 
   <!-- GPU -->
-  <rect x="635" y="35" width="65" height="90" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="667" y="58" text-anchor="middle" fill="#ff7477" class="detail">METAL</text>
-  <text x="667" y="72" text-anchor="middle" fill="#ff7477" class="detail">GPU</text>
-  <line x1="645" y1="79" x2="690" y2="79" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="635" y="35" width="65" height="90" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="667" y="58" text-anchor="middle" fill="#efede6" class="detail">METAL</text>
+  <text x="667" y="72" text-anchor="middle" fill="#efede6" class="detail">GPU</text>
+  <line x1="645" y1="79" x2="690" y2="79" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="667" y="95" text-anchor="middle" fill="#b4b1aa" class="tiny">96kHz</text>
   <text x="667" y="107" text-anchor="middle" fill="#b4b1aa" class="tiny">Real-time</text>
 
   <!-- Parallel pipes section below -->
-  <rect x="20" y="145" width="680" height="70" fill="rgba(255,116,119,0)" stroke="rgba(255,116,119,0.15)" stroke-width="1" stroke-dasharray="6,4"/>
-  <text x="360" y="165" text-anchor="middle" fill="#ff7477" class="subtitle">PARAPHONIC: 7 WAVEGUIDE PAIRS IN PARALLEL</text>
+  <rect x="20" y="145" width="680" height="70" fill="rgba(239,237,230,0)" stroke="rgba(239,237,230,0.15)" stroke-width="1" stroke-dasharray="6,4"/>
+  <text x="360" y="165" text-anchor="middle" fill="#efede6" class="subtitle">PARAPHONIC: 7 WAVEGUIDE PAIRS IN PARALLEL</text>
 
   <!-- Pipe labels -->
-  <rect x="40" y="175" width="80" height="26" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="40" y="175" width="80" height="26" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="80" y="192" text-anchor="middle" fill="#efede6" class="tiny">Chanter</text>
 
   <rect x="135" y="175" width="80" height="26" fill="rgba(239,237,230,0)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>

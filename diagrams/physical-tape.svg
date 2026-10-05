@@ -27,32 +27,32 @@
   <polygon points="147,96 155,100 147,104" fill="#5a5853"/>
 
   <!-- Write Head -->
-  <rect x="155" y="55" width="80" height="90" fill="rgba(255,116,119,0)" stroke="rgba(255,116,119,0.5)" stroke-width="1"/>
-  <text x="195" y="78" text-anchor="middle" fill="#ff7477" class="detail">WRITE</text>
-  <text x="195" y="92" text-anchor="middle" fill="#ff7477" class="detail">HEAD</text>
-  <line x1="165" y1="100" x2="225" y2="100" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="155" y="55" width="80" height="90" fill="rgba(239,237,230,0)" stroke="rgba(239,237,230,0.5)" stroke-width="1"/>
+  <text x="195" y="78" text-anchor="middle" fill="#efede6" class="detail">WRITE</text>
+  <text x="195" y="92" text-anchor="middle" fill="#efede6" class="detail">HEAD</text>
+  <line x1="165" y1="100" x2="225" y2="100" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="195" y="116" text-anchor="middle" fill="#87847e" class="tiny">H-field</text>
   <text x="195" y="128" text-anchor="middle" fill="#87847e" class="tiny">injection</text>
 
   <!-- Arrow -->
-  <line x1="235" y1="100" x2="265" y2="100" stroke="#ff7477" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <polygon points="262,96 270,100 262,104" fill="#ff7477"/>
+  <line x1="235" y1="100" x2="265" y2="100" stroke="#efede6" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="262,96 270,100 262,104" fill="#efede6"/>
 
   <!-- 3D Tape Grid — the main block -->
-  <rect x="270" y="15" width="180" height="190" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="2"/>
-  <text x="360" y="38" text-anchor="middle" fill="#ff7477" class="title">3D TAPE GRID</text>
-  <line x1="285" y1="46" x2="435" y2="46" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="270" y="15" width="180" height="190" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="2"/>
+  <text x="360" y="38" text-anchor="middle" fill="#efede6" class="title">3D TAPE GRID</text>
+  <line x1="285" y1="46" x2="435" y2="46" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
 
   <!-- Grid dimensions visual — stacked layers -->
-  <rect x="300" y="55" width="100" height="14" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.3)" stroke-width="0.5"/>
-  <rect x="305" y="60" width="100" height="14" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
-  <rect x="310" y="65" width="100" height="14" fill="rgba(255,116,119,0)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
-  <rect x="315" y="70" width="100" height="14" fill="rgba(255,116,119,0)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="300" y="55" width="100" height="14" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.3)" stroke-width="0.5"/>
+  <rect x="305" y="60" width="100" height="14" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
+  <rect x="310" y="65" width="100" height="14" fill="rgba(239,237,230,0)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
+  <rect x="315" y="70" width="100" height="14" fill="rgba(239,237,230,0)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
 
   <text x="360" y="102" text-anchor="middle" fill="#efede6" class="detail">64 x 256 x 4</text>
   <text x="360" y="115" text-anchor="middle" fill="#b4b1aa" class="tiny">65,536 grid points</text>
 
-  <line x1="285" y1="124" x2="435" y2="124" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <line x1="285" y1="124" x2="435" y2="124" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="360" y="140" text-anchor="middle" fill="#b4b1aa" class="tiny">Jiles-Atherton Hysteresis</text>
   <text x="360" y="153" text-anchor="middle" fill="#b4b1aa" class="tiny">Langevin Anhysteretic</text>
   <text x="360" y="166" text-anchor="middle" fill="#b4b1aa" class="tiny">7-pt Stencil Diffusion</text>
@@ -60,17 +60,17 @@
   <text x="360" y="195" text-anchor="middle" fill="#87847e" class="tiny">6mm x 5cm x 10um</text>
 
   <!-- Arrow -->
-  <line x1="450" y1="100" x2="480" y2="100" stroke="#ff7477" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <polygon points="477,96 485,100 477,104" fill="#ff7477"/>
+  <line x1="450" y1="100" x2="480" y2="100" stroke="#efede6" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="477,96 485,100 477,104" fill="#efede6"/>
 
   <!-- GPU Compute -->
-  <rect x="485" y="35" width="120" height="130" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="545" y="58" text-anchor="middle" fill="#ff7477" class="subtitle">METAL GPU</text>
-  <line x1="498" y1="65" x2="592" y2="65" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="485" y="35" width="120" height="130" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="545" y="58" text-anchor="middle" fill="#efede6" class="subtitle">METAL GPU</text>
+  <line x1="498" y1="65" x2="592" y2="65" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="545" y="82" text-anchor="middle" fill="#efede6" class="detail">65,536 threads</text>
   <text x="545" y="98" text-anchor="middle" fill="#b4b1aa" class="tiny">Compute Shaders</text>
   <text x="545" y="112" text-anchor="middle" fill="#b4b1aa" class="tiny">Parallel Dispatch</text>
-  <line x1="498" y1="122" x2="592" y2="122" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <line x1="498" y1="122" x2="592" y2="122" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="545" y="138" text-anchor="middle" fill="#b4b1aa" class="tiny">Real-time</text>
   <text x="545" y="152" text-anchor="middle" fill="#b4b1aa" class="tiny">@ 256-512 buf</text>
 

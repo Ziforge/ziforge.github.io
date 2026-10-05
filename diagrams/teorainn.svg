@@ -44,22 +44,22 @@
   <polygon points="237,131 245,135 237,139" fill="#5a5853"/>
 
   <!-- Tank A -->
-  <rect x="245" y="20" width="200" height="70" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="345" y="42" text-anchor="middle" fill="#ff7477" class="subtitle">FDN TANK A</text>
-  <line x1="257" y1="49" x2="433" y2="49" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="245" y="20" width="200" height="70" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="345" y="42" text-anchor="middle" fill="#efede6" class="subtitle">FDN TANK A</text>
+  <line x1="257" y1="49" x2="433" y2="49" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="345" y="65" text-anchor="middle" fill="#efede6" class="detail">8 Delay Lines + Hadamard Mix</text>
   <text x="345" y="79" text-anchor="middle" fill="#b4b1aa" class="tiny">RT60 Decay · HF Damping · Feedback Loop</text>
 
   <!-- Tank B -->
-  <rect x="245" y="100" width="200" height="70" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="345" y="122" text-anchor="middle" fill="#ff7477" class="subtitle">FDN TANK B</text>
-  <line x1="257" y1="129" x2="433" y2="129" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="245" y="100" width="200" height="70" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="345" y="122" text-anchor="middle" fill="#efede6" class="subtitle">FDN TANK B</text>
+  <line x1="257" y1="129" x2="433" y2="129" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="345" y="145" text-anchor="middle" fill="#efede6" class="detail">8 Delay Lines + Hadamard Mix</text>
   <text x="345" y="159" text-anchor="middle" fill="#b4b1aa" class="tiny">RT60 Decay · HF Damping · Feedback Loop</text>
 
   <!-- Feedback arrows (curved back) -->
-  <path d="M 445 55 Q 460 55 460 40 Q 460 25 440 25 L 260 25 Q 248 25 248 35" fill="none" stroke="rgba(255,116,119,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
-  <path d="M 445 135 Q 460 135 460 150 Q 460 165 440 165 L 260 165 Q 248 165 248 155" fill="none" stroke="rgba(255,116,119,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+  <path d="M 445 55 Q 460 55 460 40 Q 460 25 440 25 L 260 25 Q 248 25 248 35" fill="none" stroke="rgba(239,237,230,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+  <path d="M 445 135 Q 460 135 460 150 Q 460 165 440 165 L 260 165 Q 248 165 248 155" fill="none" stroke="rgba(239,237,230,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
 
   <!-- Merge arrows from tanks -->
   <line x1="445" y1="55" x2="480" y2="55" stroke="#5a5853" stroke-width="1"/>

@@ -47,19 +47,19 @@
   <line x1="343" y1="90" x2="555" y2="90" stroke="#5a5853" stroke-width="1.5"/>
 
   <!-- Neural Residual -->
-  <rect x="375" y="105" width="150" height="70" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="450" y="125" text-anchor="middle" fill="#ff7477" class="subtitle">WAVENET RESIDUAL</text>
-  <line x1="387" y1="132" x2="513" y2="132" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="375" y="105" width="150" height="70" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="450" y="125" text-anchor="middle" fill="#efede6" class="subtitle">WAVENET RESIDUAL</text>
+  <line x1="387" y1="132" x2="513" y2="132" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="450" y="148" text-anchor="middle" fill="#efede6" class="detail">ONNX Runtime ~700KB</text>
   <text x="450" y="162" text-anchor="middle" fill="#b4b1aa" class="tiny">Learns delta only</text>
 
   <!-- Arrow: Neural → Sum -->
-  <line x1="525" y1="140" x2="555" y2="140" stroke="#ff7477" stroke-width="1.5"/>
-  <line x1="555" y1="140" x2="555" y2="97" stroke="#ff7477" stroke-width="1.5"/>
+  <line x1="525" y1="140" x2="555" y2="140" stroke="#efede6" stroke-width="1.5"/>
+  <line x1="555" y1="140" x2="555" y2="97" stroke="#efede6" stroke-width="1.5"/>
 
   <!-- Sum node -->
-  <circle cx="570" cy="90" r="15" fill="rgba(255,116,119,0.15)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="570" y="94" text-anchor="middle" fill="#ff7477" class="title">+</text>
+  <circle cx="570" cy="90" r="15" fill="rgba(239,237,230,0.15)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="570" y="94" text-anchor="middle" fill="#efede6" class="title">+</text>
 
   <!-- Arrow to output -->
   <line x1="585" y1="90" x2="630" y2="90" stroke="#5a5853" stroke-width="1.5"/>
@@ -72,7 +72,7 @@
 
   <!-- Labels -->
   <text x="210" y="172" text-anchor="middle" fill="#b4b1aa" class="tiny">Physics-based</text>
-  <text x="450" y="188" text-anchor="middle" fill="#ff7477" class="tiny">Neural correction</text>
+  <text x="450" y="188" text-anchor="middle" fill="#efede6" class="tiny">Neural correction</text>
 
   <text x="360" y="198" text-anchor="middle" fill="#5a5853" class="label">HYBRID VA + NEURAL ARCHITECTURE · C++17 · ONNX RUNTIME · JUCE</text>
   <rect x="0" y="0" width="720" height="200" fill="url(#press-screen)" pointer-events="none"/>

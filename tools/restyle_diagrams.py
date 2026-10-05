@@ -23,6 +23,13 @@ import re, sys, pathlib
 
 SRC = pathlib.Path(__file__).resolve().parent.parent / "diagrams"
 
+# Artwork, not block diagrams. These are renderings of real objects and
+# must never be recoloured: the panel file is both the artwork and the
+# source of the drilling coordinates used for the page background.
+EXCLUDE = {
+    "gateless-gate-panel.svg",
+}
+
 PLATE_1      = "#efede6"
 PLATE_1_70   = "#b4b1aa"
 PLATE_1_50   = "#87847e"
@@ -36,9 +43,9 @@ SHEET        = "#16150f"
 # roles: amber was the "important" colour, so it becomes plate 3;
 # teal was the "supporting" colour, so it becomes plate 1 at 70%.
 SOLID = {
-    "#c9a050": PLATE_1_70,    # the workhorse label colour
-    "#e8a835": PLATE_3,       # old amber accent -> the one accent
-    "#e8c060": PLATE_3,
+    "#c9a050": PLATE_1_50,    # the workhorse label colour -> recedes
+    "#e8a835": PLATE_1,       # old emphasis -> emphasis by BRIGHTNESS
+    "#e8c060": PLATE_1,
     "#5bc0be": PLATE_1_70,    # old teal -> structure, not a 2nd accent
     "#99dd77": PLATE_2,
     "#ccc":    PLATE_1,
@@ -51,7 +58,7 @@ SOLID = {
 }
 
 RGBA = [
-    (re.compile(r"rgba\(232,\s*168,\s*53,\s*([\d.]+)\)"), (255, 116, 119)),
+    (re.compile(r"rgba\(232,\s*168,\s*53,\s*([\d.]+)\)"), (239, 237, 230)),
     (re.compile(r"rgba\(91,\s*192,\s*190,\s*([\d.]+)\)"), (239, 237, 230)),
 ]
 
@@ -149,7 +156,7 @@ def add_press_layers(svg: str) -> str:
 
 def main() -> int:
     check = "--check" in sys.argv
-    files = sorted(SRC.glob("*.svg"))
+    files = [f for f in sorted(SRC.glob("*.svg")) if f.name not in EXCLUDE]
     if not files:
         print(f"no SVGs found in {SRC}", file=sys.stderr)
         return 1

@@ -36,44 +36,44 @@
   <polygon points="227,78 235,82 227,86" fill="#5a5853"/>
 
   <!-- Emotion CNN -->
-  <rect x="235" y="40" width="100" height="85" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="285" y="62" text-anchor="middle" fill="#ff7477" class="subtitle">EMOTION</text>
-  <text x="285" y="76" text-anchor="middle" fill="#ff7477" class="subtitle">CNN</text>
-  <line x1="247" y1="83" x2="323" y2="83" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="235" y="40" width="100" height="85" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="285" y="62" text-anchor="middle" fill="#efede6" class="subtitle">EMOTION</text>
+  <text x="285" y="76" text-anchor="middle" fill="#efede6" class="subtitle">CNN</text>
+  <line x1="247" y1="83" x2="323" y2="83" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="285" y="98" text-anchor="middle" fill="#b4b1aa" class="tiny">Mini-Xception</text>
   <text x="285" y="110" text-anchor="middle" fill="#b4b1aa" class="tiny">ONNX Runtime</text>
   <text x="285" y="122" text-anchor="middle" fill="#b4b1aa" class="tiny">Kalman Filter</text>
 
-  <line x1="335" y1="82" x2="360" y2="82" stroke="#ff7477" stroke-width="1.5"/>
-  <polygon points="357,78 365,82 357,86" fill="#ff7477"/>
+  <line x1="335" y1="82" x2="360" y2="82" stroke="#efede6" stroke-width="1.5"/>
+  <polygon points="357,78 365,82 357,86" fill="#efede6"/>
 
   <!-- 7 Physics Models -->
-  <rect x="365" y="10" width="210" height="175" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="2"/>
-  <text x="470" y="30" text-anchor="middle" fill="#ff7477" class="subtitle">7 PHYSICS MODELS</text>
-  <line x1="377" y1="37" x2="563" y2="37" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="365" y="10" width="210" height="175" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="2"/>
+  <text x="470" y="30" text-anchor="middle" fill="#efede6" class="subtitle">7 PHYSICS MODELS</text>
+  <line x1="377" y1="37" x2="563" y2="37" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
 
   <!-- Individual models -->
-  <rect x="378" y="44" width="90" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="378" y="44" width="90" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="423" y="56" text-anchor="middle" fill="#efede6" class="tiny">Lorenz</text>
   <text x="495" y="56" text-anchor="middle" fill="#87847e" class="tiny">angry</text>
 
-  <rect x="378" y="66" width="90" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="378" y="66" width="90" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="423" y="78" text-anchor="middle" fill="#efede6" class="tiny">Duffing</text>
   <text x="495" y="78" text-anchor="middle" fill="#87847e" class="tiny">disgust</text>
 
-  <rect x="378" y="88" width="90" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="378" y="88" width="90" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="423" y="100" text-anchor="middle" fill="#efede6" class="tiny">Mass-Spring</text>
   <text x="495" y="100" text-anchor="middle" fill="#87847e" class="tiny">fear</text>
 
-  <rect x="378" y="110" width="90" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="378" y="110" width="90" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="423" y="122" text-anchor="middle" fill="#efede6" class="tiny">Modal Res</text>
   <text x="495" y="122" text-anchor="middle" fill="#87847e" class="tiny">happy</text>
 
-  <rect x="378" y="132" width="90" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="378" y="132" width="90" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="423" y="144" text-anchor="middle" fill="#efede6" class="tiny">Breath</text>
   <text x="495" y="144" text-anchor="middle" fill="#87847e" class="tiny">sad</text>
 
-  <rect x="378" y="154" width="90" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="378" y="154" width="90" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="423" y="166" text-anchor="middle" fill="#efede6" class="tiny">Membrane</text>
   <text x="495" y="166" text-anchor="middle" fill="#87847e" class="tiny">surprise</text>
 

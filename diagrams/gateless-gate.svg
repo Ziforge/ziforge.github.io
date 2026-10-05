@@ -32,30 +32,30 @@
   <polygon points="207,106 215,110 207,114" fill="#5a5853"/>
 
   <!-- FPGA Core -->
-  <rect x="215" y="15" width="290" height="190" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="2"/>
-  <text x="360" y="42" text-anchor="middle" fill="#ff7477" class="title">FPGA CORE</text>
-  <line x1="235" y1="52" x2="485" y2="52" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="215" y="15" width="290" height="190" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="2"/>
+  <text x="360" y="42" text-anchor="middle" fill="#efede6" class="title">FPGA CORE</text>
+  <line x1="235" y1="52" x2="485" y2="52" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
 
   <!-- FPGA internal blocks -->
-  <rect x="235" y="62" width="120" height="38" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.3)" stroke-width="0.5"/>
+  <rect x="235" y="62" width="120" height="38" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.3)" stroke-width="0.5"/>
   <text x="295" y="78" text-anchor="middle" fill="#efede6" class="detail">DSP Engine</text>
   <text x="295" y="92" text-anchor="middle" fill="#87847e" class="tiny">Synthesis / FX</text>
 
-  <rect x="365" y="62" width="120" height="38" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.3)" stroke-width="0.5"/>
+  <rect x="365" y="62" width="120" height="38" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.3)" stroke-width="0.5"/>
   <text x="425" y="78" text-anchor="middle" fill="#efede6" class="detail">Routing Matrix</text>
   <text x="425" y="92" text-anchor="middle" fill="#87847e" class="tiny">Signal Path</text>
 
-  <rect x="235" y="110" width="120" height="38" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.3)" stroke-width="0.5"/>
+  <rect x="235" y="110" width="120" height="38" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.3)" stroke-width="0.5"/>
   <text x="295" y="126" text-anchor="middle" fill="#efede6" class="detail">Modulation</text>
   <text x="295" y="140" text-anchor="middle" fill="#87847e" class="tiny">LFO / Env / Seq</text>
 
-  <rect x="365" y="110" width="120" height="38" fill="rgba(255,116,119,0.15)" stroke="#ff7477" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="425" y="126" text-anchor="middle" fill="#ff7477" class="detail">Novel Architecture</text>
-  <text x="425" y="140" text-anchor="middle" fill="rgba(255,116,119,0.5)" class="tiny">Patent Pending</text>
+  <rect x="365" y="110" width="120" height="38" fill="rgba(239,237,230,0.15)" stroke="#efede6" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="425" y="126" text-anchor="middle" fill="#efede6" class="detail">Novel Architecture</text>
+  <text x="425" y="140" text-anchor="middle" fill="rgba(239,237,230,0.5)" class="tiny">Patent Pending</text>
 
   <!-- FPGA bottom: Total Recall -->
-  <rect x="280" y="158" width="160" height="32" fill="rgba(255,116,119,0.15)" stroke="#ff7477" stroke-width="1"/>
-  <text x="360" y="179" text-anchor="middle" fill="#ff7477" class="subtitle">TOTAL RECALL</text>
+  <rect x="280" y="158" width="160" height="32" fill="rgba(239,237,230,0.15)" stroke="#efede6" stroke-width="1"/>
+  <text x="360" y="179" text-anchor="middle" fill="#efede6" class="subtitle">TOTAL RECALL</text>
 
   <!-- Arrows: FPGA → Output -->
   <line x1="505" y1="110" x2="555" y2="110" stroke="#5a5853" stroke-width="1.5"/>

@@ -16,9 +16,9 @@
   <!-- panel ground removed: the figure sits on the sheet -->
 
   <!-- Particle System -->
-  <rect x="15" y="30" width="120" height="85" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="75" y="52" text-anchor="middle" fill="#ff7477" class="subtitle">PARTICLE SYS</text>
-  <line x1="27" y1="59" x2="123" y2="59" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="15" y="30" width="120" height="85" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="75" y="52" text-anchor="middle" fill="#efede6" class="subtitle">PARTICLE SYS</text>
+  <line x1="27" y1="59" x2="123" y2="59" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="75" y="74" text-anchor="middle" fill="#efede6" class="detail">N Grains</text>
   <text x="75" y="88" text-anchor="middle" fill="#b4b1aa" class="tiny">Position (x,y,z)</text>
   <text x="75" y="100" text-anchor="middle" fill="#b4b1aa" class="tiny">Velocity Vectors</text>
@@ -27,20 +27,20 @@
   <polygon points="167,68 175,72 167,76" fill="#5a5853"/>
 
   <!-- Collision Detection -->
-  <rect x="175" y="30" width="130" height="85" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="2"/>
-  <text x="240" y="52" text-anchor="middle" fill="#ff7477" class="subtitle">COLLISION</text>
-  <line x1="187" y1="59" x2="293" y2="59" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="175" y="30" width="130" height="85" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="2"/>
+  <text x="240" y="52" text-anchor="middle" fill="#efede6" class="subtitle">COLLISION</text>
+  <line x1="187" y1="59" x2="293" y2="59" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="240" y="74" text-anchor="middle" fill="#efede6" class="detail">Hertzian Contact</text>
   <text x="240" y="88" text-anchor="middle" fill="#b4b1aa" class="tiny">Impact Force</text>
   <text x="240" y="100" text-anchor="middle" fill="#b4b1aa" class="tiny">Restitution Coeff</text>
 
-  <line x1="305" y1="72" x2="340" y2="72" stroke="#ff7477" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <polygon points="337,68 345,72 337,76" fill="#ff7477"/>
+  <line x1="305" y1="72" x2="340" y2="72" stroke="#efede6" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="337,68 345,72 337,76" fill="#efede6"/>
 
   <!-- Modal Resonance -->
-  <rect x="345" y="30" width="130" height="85" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="410" y="52" text-anchor="middle" fill="#ff7477" class="subtitle">MODAL SYNTH</text>
-  <line x1="357" y1="59" x2="463" y2="59" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="345" y="30" width="130" height="85" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="410" y="52" text-anchor="middle" fill="#efede6" class="subtitle">MODAL SYNTH</text>
+  <line x1="357" y1="59" x2="463" y2="59" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="410" y="74" text-anchor="middle" fill="#efede6" class="detail">Resonant Modes</text>
   <text x="410" y="88" text-anchor="middle" fill="#b4b1aa" class="tiny">Grain Material</text>
   <text x="410" y="100" text-anchor="middle" fill="#b4b1aa" class="tiny">Size-Dependent F0</text>

@@ -17,8 +17,8 @@
   <!-- panel ground removed: the figure sits on the sheet -->
 
   <!-- Central hub -->
-  <rect x="255" y="30" width="210" height="80" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="2"/>
-  <text x="360" y="55" text-anchor="middle" fill="#ff7477" class="title">NEUROVERSE CORE</text>
+  <rect x="255" y="30" width="210" height="80" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="2"/>
+  <text x="360" y="55" text-anchor="middle" fill="#efede6" class="title">NEUROVERSE CORE</text>
   <text x="360" y="72" text-anchor="middle" fill="#b4b1aa" class="detail">Sensory Phenotype Adaptation</text>
   <text x="360" y="86" text-anchor="middle" fill="#b4b1aa" class="tiny">Dunn's Framework · Generative Music · Markov + Coprime Loops</text>
   <text x="360" y="100" text-anchor="middle" fill="#87847e" class="tiny">Unity VR (Quest 3) · Godot Mobile (GDExtension)</text>
@@ -27,29 +27,29 @@
   <rect x="15" y="130" width="690" height="48" fill="rgba(239,237,230,0)" stroke="rgba(239,237,230,0.15)" stroke-width="1"/>
   <text x="360" y="148" text-anchor="middle" fill="#b4b1aa" class="detail">INTEGRATED DSP MODULES (C++ Audio Engine)</text>
 
-  <rect x="25" y="155" width="90" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="25" y="155" width="90" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="70" y="167" text-anchor="middle" fill="#efede6" class="tiny">Bioacoustic</text>
 
-  <rect x="125" y="155" width="90" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="125" y="155" width="90" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="170" y="167" text-anchor="middle" fill="#efede6" class="tiny">Guitar KS</text>
 
-  <rect x="225" y="155" width="90" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="225" y="155" width="90" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="270" y="167" text-anchor="middle" fill="#efede6" class="tiny">teorainn Rev</text>
 
-  <rect x="325" y="155" width="90" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="325" y="155" width="90" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="370" y="167" text-anchor="middle" fill="#efede6" class="tiny">Phys. Tape</text>
 
-  <rect x="425" y="155" width="90" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="425" y="155" width="90" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="470" y="167" text-anchor="middle" fill="#efede6" class="tiny">Neural Filter</text>
 
-  <rect x="525" y="155" width="90" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="525" y="155" width="90" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="570" y="167" text-anchor="middle" fill="#efede6" class="tiny">Binaural</text>
 
-  <rect x="625" y="155" width="70" height="18" fill="rgba(255,116,119,0.15)" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="625" y="155" width="70" height="18" fill="rgba(239,237,230,0.15)" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="660" y="167" text-anchor="middle" fill="#efede6" class="tiny">Mixer</text>
 
   <!-- Connection lines from hub to modules -->
-  <line x1="360" y1="110" x2="360" y2="130" stroke="rgba(255,116,119,0.3)" stroke-width="1.5"/>
+  <line x1="360" y1="110" x2="360" y2="130" stroke="rgba(239,237,230,0.3)" stroke-width="1.5"/>
 
   <!-- Phenotype boxes on left and right -->
   <rect x="15" y="35" width="120" height="68" fill="rgba(239,237,230,0)" stroke="rgba(239,237,230,0.5)" stroke-width="1"/>

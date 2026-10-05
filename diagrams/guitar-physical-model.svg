@@ -16,9 +16,9 @@
   <!-- panel ground removed: the figure sits on the sheet -->
 
   <!-- Excitation -->
-  <rect x="15" y="35" width="90" height="80" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="60" y="57" text-anchor="middle" fill="#ff7477" class="subtitle">EXCITATION</text>
-  <line x1="27" y1="64" x2="93" y2="64" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="15" y="35" width="90" height="80" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="60" y="57" text-anchor="middle" fill="#efede6" class="subtitle">EXCITATION</text>
+  <line x1="27" y1="64" x2="93" y2="64" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="60" y="80" text-anchor="middle" fill="#b4b1aa" class="tiny">Pluck Model</text>
   <text x="60" y="92" text-anchor="middle" fill="#b4b1aa" class="tiny">Pick Position</text>
   <text x="60" y="104" text-anchor="middle" fill="#b4b1aa" class="tiny">Velocity Map</text>
@@ -27,21 +27,21 @@
   <polygon points="137,71 145,75 137,79" fill="#5a5853"/>
 
   <!-- String Model -->
-  <rect x="145" y="25" width="150" height="100" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="2"/>
-  <text x="220" y="48" text-anchor="middle" fill="#ff7477" class="subtitle">STRING MODEL</text>
-  <line x1="158" y1="55" x2="282" y2="55" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="145" y="25" width="150" height="100" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="2"/>
+  <text x="220" y="48" text-anchor="middle" fill="#efede6" class="subtitle">STRING MODEL</text>
+  <line x1="158" y1="55" x2="282" y2="55" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="220" y="72" text-anchor="middle" fill="#efede6" class="detail">Waveguide Pair</text>
   <text x="220" y="86" text-anchor="middle" fill="#b4b1aa" class="tiny">Stiffness Allpass</text>
   <text x="220" y="98" text-anchor="middle" fill="#b4b1aa" class="tiny">Freq-Dep Damping</text>
   <text x="220" y="110" text-anchor="middle" fill="#b4b1aa" class="tiny">Nonlinear Tension</text>
 
-  <line x1="295" y1="75" x2="330" y2="75" stroke="#ff7477" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <polygon points="327,71 335,75 327,79" fill="#ff7477"/>
+  <line x1="295" y1="75" x2="330" y2="75" stroke="#efede6" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="327,71 335,75 327,79" fill="#efede6"/>
 
   <!-- Body Resonance -->
-  <rect x="335" y="25" width="140" height="100" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="2"/>
-  <text x="405" y="48" text-anchor="middle" fill="#ff7477" class="subtitle">BODY RESONANCE</text>
-  <line x1="348" y1="55" x2="462" y2="55" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="335" y="25" width="140" height="100" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="2"/>
+  <text x="405" y="48" text-anchor="middle" fill="#efede6" class="subtitle">BODY RESONANCE</text>
+  <line x1="348" y1="55" x2="462" y2="55" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="405" y="72" text-anchor="middle" fill="#efede6" class="detail">Modal Coupling</text>
   <text x="405" y="86" text-anchor="middle" fill="#b4b1aa" class="tiny">Top Plate Modes</text>
   <text x="405" y="98" text-anchor="middle" fill="#b4b1aa" class="tiny">Back Plate</text>

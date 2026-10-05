@@ -16,27 +16,27 @@
   <!-- panel ground removed: the figure sits on the sheet -->
 
   <!-- TLM Simulation -->
-  <rect x="15" y="25" width="130" height="95" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="80" y="47" text-anchor="middle" fill="#ff7477" class="subtitle">TLM SIMULATION</text>
-  <line x1="27" y1="54" x2="133" y2="54" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="15" y="25" width="130" height="95" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="80" y="47" text-anchor="middle" fill="#efede6" class="subtitle">TLM SIMULATION</text>
+  <line x1="27" y1="54" x2="133" y2="54" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="80" y="70" text-anchor="middle" fill="#efede6" class="detail">2D Pipe Model</text>
   <text x="80" y="84" text-anchor="middle" fill="#b4b1aa" class="tiny">Scattering Matrix</text>
   <text x="80" y="96" text-anchor="middle" fill="#b4b1aa" class="tiny">Boundary Cond.</text>
   <text x="80" y="108" text-anchor="middle" fill="#b4b1aa" class="tiny">Wave Propagation</text>
 
   <!-- Waveguide -->
-  <rect x="160" y="25" width="120" height="95" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="1.5"/>
-  <text x="220" y="47" text-anchor="middle" fill="#ff7477" class="subtitle">WAVEGUIDE</text>
-  <line x1="172" y1="54" x2="268" y2="54" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="160" y="25" width="120" height="95" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="1.5"/>
+  <text x="220" y="47" text-anchor="middle" fill="#efede6" class="subtitle">WAVEGUIDE</text>
+  <line x1="172" y1="54" x2="268" y2="54" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="220" y="70" text-anchor="middle" fill="#efede6" class="detail">1D Instrument</text>
   <text x="220" y="84" text-anchor="middle" fill="#b4b1aa" class="tiny">Delay Lines</text>
   <text x="220" y="96" text-anchor="middle" fill="#b4b1aa" class="tiny">Reflection</text>
   <text x="220" y="108" text-anchor="middle" fill="#b4b1aa" class="tiny">Excitation</text>
 
   <!-- F0 Analysis -->
-  <rect x="295" y="25" width="130" height="95" fill="rgba(255,116,119,0)" stroke="#ff7477" stroke-width="2"/>
-  <text x="360" y="47" text-anchor="middle" fill="#ff7477" class="subtitle">F0 ANALYSIS</text>
-  <line x1="307" y1="54" x2="413" y2="54" stroke="rgba(255,116,119,0.15)" stroke-width="0.5"/>
+  <rect x="295" y="25" width="130" height="95" fill="rgba(239,237,230,0)" stroke="#efede6" stroke-width="2"/>
+  <text x="360" y="47" text-anchor="middle" fill="#efede6" class="subtitle">F0 ANALYSIS</text>
+  <line x1="307" y1="54" x2="413" y2="54" stroke="rgba(239,237,230,0.15)" stroke-width="0.5"/>
   <text x="360" y="70" text-anchor="middle" fill="#efede6" class="detail">Multi-Method</text>
   <text x="360" y="84" text-anchor="middle" fill="#b4b1aa" class="tiny">SHS Consensus</text>
   <text x="360" y="96" text-anchor="middle" fill="#b4b1aa" class="tiny">YIN / Cepstrum</text>
