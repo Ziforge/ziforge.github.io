@@ -7,47 +7,52 @@
    ============================================================ */
 
 /* ---- THE WEAR PASS ----------------------------------------
-   Ported from the-mult-poster/wear.frag — "what happened to the
-   sheet after it was printed."
+   Ported from the-mult-poster/wear.frag, with one necessary
+   departure from it.
 
-   Its opening note is the rule this obeys: the pass runs LAST,
-   over the whole composite INCLUDING the type. Keeping it under
-   the text was the mistake — the type came out pristine while
-   everything beneath it was worn, "which is precisely what reads
-   as a machine assembling layers rather than as one object that
-   went through a photocopier."
+   wear.frag runs the wear over the whole composite including the
+   type, and it is right to: a poster is ONE sheet, where the ink
+   is in the paper and nothing is behind anything. Translating
+   that literally to a page put a full-strength veil over
+   everything — photographs, panel renders, figures — and greyed
+   the lot. The blacks stopped being black and the one photograph
+   on the page went flat.
 
-   So this sits above every element on the page. It is also
-   deliberately STATIC: "Dirt on a sheet does not move; only the
-   artwork does."
+   So the pass is split in two, which is what the poster is
+   actually doing once you stop thinking of it as one layer:
 
-   Seven layers, in the shader's order.
+     .wear--sheet  the paper itself. Behind all content, full
+                   strength. Exposure, fibre, dirt, edges.
+     .wear--press  the contact between ink and paper. Over
+                   everything, but ONLY the finest grit, barely
+                   there — just enough that the type does not
+                   look pasted onto the sheet.
+
+   The heavy work happens in the paper, where it belongs, and
+   the artwork stays legible on top of it. Both are static:
+   "Dirt on a sheet does not move; only the artwork does."
    ============================================================ */
 
-.wear {
-  /* Attached to the SHEET, not the viewport.
-
-     This was `fixed`, which pinned the fold and the blotches to the
-     screen: on a 25,000px page the artwork scrolled underneath
-     stationary dirt, which reads as a dirty monitor rather than a worn
-     sheet — the same "machine assembling layers" failure wear.frag
-     warns about, just inverted.
-
-     The page is not an A3 poster but a continuous sheet, so the wear
-     that survives is the wear a long run actually shows: uneven
-     exposure, fibre, gathered dirt, grit, and the drum running out at
-     the two edges it runs out at. The single cross-fold is gone with
-     the single sheet it belonged to. */
+.wear--sheet,
+.wear--press {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 100%;
-  z-index: 200;
   pointer-events: none;
 }
 
-.wear span {
+/* The paper. Behind every piece of content. */
+.wear--sheet { z-index: 1; }
+
+/* The press contact. Above content, and deliberately almost
+   nothing — this layer veils the page if it is allowed to do
+   any real work. */
+.wear--press { z-index: 200; }
+
+.wear--sheet span,
+.wear--press span {
   position: absolute;
   inset: 0;
   display: block;
@@ -55,18 +60,18 @@
 
 /* 1 — uneven exposure across the glass.
    col *= 0.86 + 0.28 * fbm(warp(p * 0.0015), 4) */
-.wear .exposure {
+.wear--sheet .exposure {
   mix-blend-mode: overlay;
   opacity: 0.10;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200'%3E%3Cfilter id='e'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004' numOctaves='4' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='1200' height='1200' filter='url(%23e)'/%3E%3C/svg%3E");
-  background-size: 100% 1100px;   /* drifts down the run */
+  background-size: 100% 1100px;
 }
 
 /* 2 — real paper, at the sheet's scale and again 3.7x finer.
    col *= 0.70 + 0.44 * fibre + 0.18 * grain */
-.wear .fibre {
+.wear--sheet .fibre {
   mix-blend-mode: overlay;
-  opacity: 0.11;
+  opacity: 0.14;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='3' seed='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23f)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='11'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
@@ -74,43 +79,46 @@
 }
 
 /* 3 — dirt that gathered somewhere in particular.
-   blotch = smoothstep(0.60, 0.94, fbm(p * 0.0042)); col *= 0.52 there */
-.wear .blotch {
+   blotch = smoothstep(0.60, 0.94, fbm(p * 0.0042)); col *= 0.52 */
+.wear--sheet .blotch {
   mix-blend-mode: multiply;
-  opacity: 0.10;
+  opacity: 0.12;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='3' seed='31'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 0 0 0 0.35 0.75 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23b)'/%3E%3C/svg%3E");
   background-size: 620px 780px;
 }
 
-/* 4 + 5 — a fold across the sheet, and the drum running out at
-   the edges. col *= 1 - 0.16*exp(...) ; col *= 1 - 0.20*vignette */
-.wear .fold {
+/* 4 — the drum running out at the edges. On a continuous run it
+   runs out at the two sides, for the whole length. */
+.wear--sheet .edges {
   mix-blend-mode: multiply;
   background-image:
     linear-gradient(90deg,
-      rgba(0,0,0,0.22) 0,
-      transparent 11%,
-      transparent 89%,
-      rgba(0,0,0,0.22) 100%);
+      rgba(0,0,0,0.26) 0%,
+      rgba(0,0,0,0.10) 6%,
+      transparent 26%,
+      transparent 74%,
+      rgba(0,0,0,0.10) 94%,
+      rgba(0,0,0,0.26) 100%);
 }
 
-/* 6 + 7 — photocopier grit, and colour passes that never quite
-   line up: every 8th scanline gains red, another gains blue. */
-.wear .grit {
+/* 5 — photocopier grit, and colour passes that never quite line
+   up. The ONLY layer permitted over the artwork, and kept low
+   enough that it unifies without veiling. */
+.wear--press .grit {
   mix-blend-mode: overlay;
-  opacity: 0.13;
+  opacity: 0.07;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='1' seed='5'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23h)'/%3E%3C/svg%3E"),
     repeating-linear-gradient(180deg,
-      rgba(255,80,80,0.055) 0 1px,
+      rgba(255,80,80,0.04) 0 1px,
       transparent 1px 4px,
-      rgba(80,120,255,0.055) 4px 5px,
+      rgba(80,120,255,0.04) 4px 5px,
       transparent 5px 8px);
   background-size: 140px 140px, 100% 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wear { opacity: 0.6; }
+  .wear--sheet { opacity: 0.7; }
 }
 
 /* ---- SCREENS ----------------------------------------------

@@ -12,9 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="tokens.css?v=3">
-  <link rel="stylesheet" href="litho.css?v=3">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="tokens.css?v=5">
+  <link rel="stylesheet" href="litho.css?v=5">
+  <link rel="stylesheet" href="style.css?v=5">
 
   <!-- Favicon (replace with your own) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2316150f'/><path d='M16 6v20M6 16h20' stroke='%23ff7477' stroke-width='2'/></svg>">
@@ -23,13 +23,17 @@
 
   <!-- Background canvas -->
   <canvas id="bg-canvas"></canvas>
-  <!-- The wear pass. Runs last, over everything including the type —
-       see litho.css and the-mult-poster/wear.frag. -->
-  <div class="wear" aria-hidden="true">
+  <!-- The wear pass, in two parts. The sheet is the paper and sits
+       BEHIND every piece of content; the press layer is the contact
+       between ink and paper and is the only thing allowed over the
+       artwork. See litho.css and the-mult-poster/wear.frag. -->
+  <div class="wear--sheet" aria-hidden="true">
     <span class="exposure"></span>
     <span class="fibre"></span>
     <span class="blotch"></span>
-    <span class="fold"></span>
+    <span class="edges"></span>
+  </div>
+  <div class="wear--press" aria-hidden="true">
     <span class="grit"></span>
   </div>
   <script>
