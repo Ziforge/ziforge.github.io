@@ -25,8 +25,24 @@
    ============================================================ */
 
 .wear {
-  position: fixed;
-  inset: 0;
+  /* Attached to the SHEET, not the viewport.
+
+     This was `fixed`, which pinned the fold and the blotches to the
+     screen: on a 25,000px page the artwork scrolled underneath
+     stationary dirt, which reads as a dirty monitor rather than a worn
+     sheet — the same "machine assembling layers" failure wear.frag
+     warns about, just inverted.
+
+     The page is not an A3 poster but a continuous sheet, so the wear
+     that survives is the wear a long run actually shows: uneven
+     exposure, fibre, gathered dirt, grit, and the drum running out at
+     the two edges it runs out at. The single cross-fold is gone with
+     the single sheet it belonged to. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
   z-index: 200;
   pointer-events: none;
 }
@@ -43,7 +59,7 @@
   mix-blend-mode: overlay;
   opacity: 0.10;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200'%3E%3Cfilter id='e'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004' numOctaves='4' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='1200' height='1200' filter='url(%23e)'/%3E%3C/svg%3E");
-  background-size: cover;
+  background-size: 100% 1100px;   /* drifts down the run */
 }
 
 /* 2 — real paper, at the sheet's scale and again 3.7x finer.
@@ -61,9 +77,9 @@
    blotch = smoothstep(0.60, 0.94, fbm(p * 0.0042)); col *= 0.52 there */
 .wear .blotch {
   mix-blend-mode: multiply;
-  opacity: 0.16;
+  opacity: 0.10;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='3' seed='31'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 0 0 0 0.35 0.75 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23b)'/%3E%3C/svg%3E");
-  background-size: 1100px 1100px;
+  background-size: 620px 780px;
 }
 
 /* 4 + 5 — a fold across the sheet, and the drum running out at
@@ -71,13 +87,11 @@
 .wear .fold {
   mix-blend-mode: multiply;
   background-image:
-    linear-gradient(180deg,
-      transparent 0 61%,
-      rgba(0,0,0,0.16) 62.4%,
-      transparent 0 100%),
-    radial-gradient(ellipse 85% 120% at 50% 50%,
-      transparent 0 42%,
-      rgba(0,0,0,0.20) 100%);
+    linear-gradient(90deg,
+      rgba(0,0,0,0.22) 0,
+      transparent 11%,
+      transparent 89%,
+      rgba(0,0,0,0.22) 100%);
 }
 
 /* 6 + 7 — photocopier grit, and colour passes that never quite
