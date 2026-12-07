@@ -131,3 +131,12 @@ h2 {
   .entry { grid-template-columns: 1fr; gap: 4px; }
   .running nav a { margin: 0 14px 0 0; }
 }
+
+/* Gothic lettering on the night-blue page (chosen 07-12-2026) */
+  :root { --serif: "IM Fell English", Georgia, serif; --mono: "IM Fell English SC", Georgia, serif; }
+  body { font-size: 19px; }
+  h1, h2, .chapter-body .text > p:first-child::first-letter { font-family: "Pirata One", serif; }
+  h1 { font-size: clamp(56px, 8vw, 104px); line-height: .9; }
+  .running, .kicker, .index, .chapter-num, .marginalia, .entry .when, .colophon .links { text-transform: none; letter-spacing: .18em; font-size: 14px; }
+  .entry h3 { font-weight: 400; font-size: 21px; }
+  .role { font-size: 22px; }
