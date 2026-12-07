@@ -5,566 +5,233 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>George Howard Redpath, embedded audio engineer and artist</title>
   <meta name="description" content="George Howard Redpath is an embedded audio engineer and artist based in Copenhagen: instruments, embedded DSP, and modular synthesis.">
-
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="tokens.css?v=5">
-  <link rel="stylesheet" href="litho.css?v=5">
-  <link rel="stylesheet" href="style.css?v=5">
-
-  <!-- Favicon (replace with your own) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2316150f'/><path d='M16 6v20M6 16h20' stroke='%23ff7477' stroke-width='2'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="guidebook.css?v=2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23070b16'/><text x='16' y='24' font-size='22' text-anchor='middle' fill='%23e9ecf5' font-family='serif'>G</text></svg>">
 </head>
 <body>
+<div class="haze" aria-hidden="true"></div>
+<div class="book">
 
-  <!-- Background canvas -->
-  <canvas id="bg-canvas"></canvas>
-  <!-- The wear pass, in two parts. The sheet is the paper and sits
-       BEHIND every piece of content; the press layer is the contact
-       between ink and paper and is the only thing allowed over the
-       artwork. See litho.css and the-mult-poster/wear.frag. -->
-  <div class="wear--sheet" aria-hidden="true">
-    <span class="exposure"></span>
-    <span class="fibre"></span>
-    <span class="blotch"></span>
-    <span class="edges"></span>
-  </div>
-  <div class="wear--press" aria-hidden="true">
-    <span class="grit"></span>
-  </div>
-  <script>
-  /* Background: the real drilling drawing for The Gateless Gate front panel.
-     34HP x 3U (172.72 x 128.5 mm). Hole centres below are the actual
-     coordinates from diagrams/gateless-gate-panel.svg, in millimetres:
-     34 Thonkiconn jacks (6.4mm) and 40 knob shafts. Nothing here is decorative
-     noise -- it is the panel you could drill from. */
-  (function(){
-    var canvas = document.getElementById('bg-canvas');
-    if (!canvas) return;
-    var ctx = canvas.getContext('2d');
+  <header class="running">
+    <span>Copenhagen · Belfast · Stockholm · Riga</span>
+    <nav>
+      <a href="#chapters">Chapters</a>
+      <a href="#author">The author</a>
+      <a href="#appendix">Appendix</a>
+      <a href="#colophon">Contact</a>
+    </nav>
+  </header>
 
-    var PANEL_W = 172.72, PANEL_H = 128.5;        // mm, 34HP x 3U
-    var HOLES = [[10.0,23.0,3.2,0],[24.0,23.0,3.2,0],[38.0,23.0,3.2,0],[52.0,23.0,3.2,0],[66.0,23.0,3.2,0],[80.0,23.0,3.2,0],[94.0,23.0,3.2,0],[108.0,23.0,3.2,0],[120.0,23.0,3.2,0],[134.0,23.0,3.2,0],[148.0,23.0,3.2,0],[162.0,23.0,3.2,0],[22.0,42.0,12.5,1],[22.0,42.0,9.5,1],[64.0,42.0,12.5,1],[64.0,42.0,9.5,1],[108.0,42.0,12.5,1],[108.0,42.0,9.5,1],[150.0,42.0,12.5,1],[150.0,42.0,9.5,1],[15.0,67.0,10.0,1],[15.0,67.0,7.9,1],[9.0,87.0,3.2,0],[21.0,87.0,3.2,0],[43.0,67.0,10.0,1],[43.0,67.0,7.9,1],[37.0,87.0,3.2,0],[49.0,87.0,3.2,0],[71.0,67.0,10.0,1],[71.0,67.0,7.9,1],[65.0,87.0,3.2,0],[77.0,87.0,3.2,0],[101.0,67.0,10.0,1],[101.0,67.0,7.9,1],[95.0,87.0,3.2,0],[107.0,87.0,3.2,0],[129.0,67.0,10.0,1],[129.0,67.0,7.9,1],[123.0,87.0,3.2,0],[135.0,87.0,3.2,0],[157.0,67.0,10.0,1],[157.0,67.0,7.9,1],[151.0,87.0,3.2,0],[163.0,87.0,3.2,0],[12.0,103.0,6.5,1],[12.0,103.0,4.76,1],[12.0,116.0,3.2,0],[28.0,103.0,6.5,1],[28.0,103.0,4.76,1],[28.0,116.0,3.2,0],[44.0,103.0,6.5,1],[44.0,103.0,4.76,1],[44.0,116.0,3.2,0],[60.0,103.0,6.5,1],[60.0,103.0,4.76,1],[60.0,116.0,3.2,0],[76.0,103.0,6.5,1],[76.0,103.0,4.76,1],[76.0,116.0,3.2,0],[96.0,103.0,6.5,1],[96.0,103.0,4.76,1],[96.0,116.0,3.2,0],[112.0,103.0,6.5,1],[112.0,103.0,4.76,1],[112.0,116.0,3.2,0],[128.0,103.0,6.5,1],[128.0,103.0,4.76,1],[128.0,116.0,3.2,0],[144.0,103.0,6.5,1],[144.0,103.0,4.76,1],[144.0,116.0,3.2,0],[160.0,103.0,6.5,1],[160.0,103.0,4.76,1],[160.0,116.0,3.2,0]];                            // [x_mm, y_mm, r_mm, 0=jack 1=knob]
-
-    var W, H, dpr, scroll = 0, raf = null;
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth; H = window.innerHeight;
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw();
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-
-      // One panel spans ~72% of the viewport width; tile it on a staggered grid.
-      var scale = Math.min(W * 0.38, 420) / PANEL_W;
-      var pw = PANEL_W * scale, ph = PANEL_H * scale;
-      var gapX = pw * 0.14, gapY = ph * 0.22;
-      var stepX = pw + gapX, stepY = ph + gapY;
-
-      // Parallax: the field drifts at a third of scroll speed.
-      var offY = -(scroll * 0.33) % stepY;
-
-      ctx.lineWidth = 1;
-      for (var row = -1; row * stepY + offY < H + stepY; row++) {
-        var y0 = row * stepY + offY;
-        // Stagger alternate rows so the tiling never reads as a grid.
-        var x0 = (row % 2 ? -pw * 0.44 : -pw * 0.08) - gapX * 0.5;
-        for (var col = -1; x0 + col * stepX < W + stepX; col++) {
-          drawPanel(x0 + col * stepX, y0, scale);
-        }
-      }
-    }
-
-    function drawPanel(ox, oy, s) {
-      // No panel outline: tiled, the rectangles read as a box grid.
-      // The hole pattern alone identifies the drawing.
-
-      for (var i = 0; i < HOLES.length; i++) {
-        var h = HOLES[i];
-        var x = ox + h[0] * s, y = oy + h[1] * s, r = h[2] * s;
-        if (x < -r * 4 || x > W + r * 4 || y < -r * 4 || y > H + r * 4) continue;
-
-        if (h[3] === 0) {
-          // Jack: hole + the nut footprint that has to clear its neighbour.
-          // Plate 1 is the structure plate and prints in register.
-          ctx.strokeStyle = 'rgba(239,237,230,0.07)';
-          ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.stroke();
-          ctx.strokeStyle = 'rgba(239,237,230,0.028)';
-          ctx.beginPath(); ctx.arc(x, y, r * 1.85, 0, 6.2832); ctx.stroke();
-        } else {
-          // Knob: shaft hole on plate 3, swept skirt arc on plate 2.
-          // Both land off register by their plate's constant offset,
-          // the same values the poster's press uses.
-          ctx.strokeStyle = 'rgba(255,116,119,0.075)';
-          ctx.beginPath(); ctx.arc(x - 1.8, y + 2.2, r, 0, 6.2832); ctx.stroke();
-          ctx.strokeStyle = 'rgba(164,220,48,0.032)';
-          ctx.setLineDash([r * 0.18, r * 0.3]);
-          ctx.beginPath(); ctx.arc(x + 2.4, y - 1.6, r * 1.32, -2.62, 2.62); ctx.stroke();
-          ctx.setLineDash([]);
-        }
-      }
-    }
-
-    function onScroll() {
-      scroll = window.scrollY || window.pageYOffset || 0;
-      if (raf) return;
-      raf = requestAnimationFrame(function(){ raf = null; draw(); });
-    }
-
-    // Static unless you move: no per-frame cost while the page sits still.
-    window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      window.removeEventListener('scroll', onScroll);
-    }
-    resize();
-  })();
-  </script>
-
-  <!-- ==================== NAVIGATION ==================== -->
-  <nav>
-    <div class="container">
-      <a href="#hero" class="nav-logo">Ziforge<span class="regmark" aria-hidden="true"></span></a>
-      <ul class="nav-links">
-        <li><a href="#projects">work</a></li>
-        <li><a href="#experience">experience</a></li>
-        <li><a href="#education">education</a></li>
-        <li><a href="#publications">talks</a></li>
-        <li><a href="#contact">contact</a></li>
-      </ul>
-      <button class="nav-toggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Scroll progress bar -->
-  <div id="scroll-progress"></div>
-
-  <!-- ==================== HERO ==================== -->
-  <section id="hero">
-    <div class="container">
-      <div class="hero-split">
-        <div class="hero-content">
-          <p class="hero-greeting data-line">Copenhagen · embedded audio · modular synthesis · sound</p>
-          <h1 class="hero-name">George Howard Redpath</h1>
-          <p class="hero-tagline">Embedded audio engineer and artist</p>
-          <p class="hero-bio">
-            I'm from Northern Ireland and based in Copenhagen. I build instruments, write the
-            DSP that runs inside them, and play them. My recent work brings the historic Buchla,
-            Serge and EMS instruments at Elektronmusikstudion in Stockholm back to life as circuit
-            models on small embedded hardware, so they can be played again inside a modular synthesiser.
-          </p>
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">See the work</a>
-            <a href="#contact" class="btn btn-outline">Get in touch</a>
-          </div>
-        </div>
-        <div class="hero-photo">
-          <img src="images/ems-george-2025-insta.jpg" alt="George Redpath at Elektronmusikstudion (EMS), Stockholm 2025">
-          <span class="hero-photo-caption">EMS Stockholm &middot; 2025</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== WORK ==================== -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label data-line">01</p>
-        <h2 class="section-title">Work</h2>
-        <hr class="section-rule">
-      </div>
-
-      <div class="projects-grid projects-grid--has-lead reveal-children">
-
-        <!-- The Gateless Gate -->
-        <article class="project-card project-card--lead">
-          <div class="lead-col lead-col--media">
-          <div class="project-header">
-            <h3 class="project-title">The Gateless Gate</h3>
-            <span class="project-status status-active">In development</span>
-          </div>
-          <p class="project-context">A modular synthesiser built around an FPGA</p>
-          <div class="project-image">
-            <img src="images/screenshots/gateless-gate-panel.png" alt="The Gateless Gate front panel, lit" loading="lazy">
-          </div>
-          </div>
-          <div class="lead-col lead-col--text">
-          <div class="project-diagram">
-            <img src="diagrams/gateless-gate.svg" alt="The Gateless Gate system diagram" loading="lazy">
-          </div>
-          <p class="project-desc">
-            The instrument I've always wanted to play. Eurorack panels that behave as one
-            instrument, with an FPGA at the centre that knows how the system is patched and
-            can bring a patch back after the cables come out. Losing a patch the moment you
-            unplug it has been part of modular synthesis since the beginning. This is my answer to it.
-          </p>
-          <p class="project-desc">
-            I'm designing all of it: the case, panels, knobs and power supply, the analog
-            input and output stages, the mixed-signal circuit boards, and the gateware in
-            SystemVerilog. Its first voices will be the circuit models from my thesis.
-          </p>
-          <div class="project-tags">
-            <span class="tag">FPGA</span>
-            <span class="tag">SystemVerilog</span>
-            <span class="tag">PCB design</span>
-            <span class="tag">Eurorack</span>
-          </div>
-          </div>
-        </article>
-
-        <!-- Thesis -->
-        <article class="project-card">
-          <div class="project-header">
-            <h3 class="project-title">Virtualising EMS Stockholm</h3>
-            <span class="project-status status-completed">MSc thesis &middot; 2026</span>
-          </div>
-          <p class="project-context">Aalborg University Copenhagen &middot; graded 12, the top mark</p>
-          <p class="project-desc">
-            Over 149 recording sessions at EMS I captured the studio's Buchla, Serge and EMS
-            instruments. I then wrote circuit models of 25 modules from their original
-            schematics and fitted the component values to the recordings with an
-            evolutionary optimiser.
-          </p>
-          <p class="project-desc">
-            The models run about 68 times faster than real time on a single core. At the
-            defence, 33 modules ran as firmware on the Daisy embedded platform, so
-            instruments that exist in one room in Stockholm can be played anywhere.
-          </p>
-          <div class="project-tags">
-            <span class="tag">C++</span>
-            <span class="tag">Daisy / STM32H7</span>
-            <span class="tag">Circuit modelling</span>
-          </div>
-        </article>
-
-        <!-- EMS, Three trees, BAL -->
-        <article class="project-card">
-          <div class="project-header">
-            <h3 class="project-title">EMS, Three trees and Riga</h3>
-            <span class="project-status status-active">2025&ndash;2026</span>
-          </div>
-          <p class="project-context">Residencies and recordings</p>
-          <div class="project-image">
-            <a href="https://georgeredpathanddanielmkarlsson.bandcamp.com/album/three-trees" target="_blank" rel="noopener">
-              <img src="images/three-trees-cover.jpg" alt="Three trees album cover: three blue trees with knotted eyes under a moon" loading="lazy">
-            </a>
-          </div>
-          <p class="project-desc">
-            Guest composer at <a href="https://elektronmusikstudion.se/en/guest-composers/guest-composers-2026/george-redpath/" target="_blank" rel="noopener">Elektronmusikstudion</a>
-            in December 2025 and March 2026, where I also gave a talk on the modelling work at
-            Rumtiden. In July 2026 I went back to record the album
-            <a href="https://georgeredpathanddanielmkarlsson.bandcamp.com/album/three-trees" target="_blank" rel="noopener"><em>Three trees</em></a>
-            with Daniel M Karlsson, an educator at EMS and creator of the SuperCollider framework
-            SuperClean, in the studio's spatialisation room.
-          </p>
-          <p class="project-desc">
-            In December 2026 I'm artist in residence at Baltic Analog Lab in Riga, sonifying
-            analog film with the modular synthesiser and Max/MSP, building towards a
-            live-score screening.
-          </p>
-          <div class="project-tags">
-            <span class="tag">Modular synthesis</span>
-            <span class="tag">Max/MSP</span>
-            <span class="tag">Field recording</span>
-          </div>
-        </article>
-
-        <!-- Feedback Network Piano -->
-        <article class="project-card">
-          <div class="project-header">
-            <h3 class="project-title">Feedback Network Piano</h3>
-            <span class="project-status status-active">In development</span>
-          </div>
-          <p class="project-context">With Darius Heid, free jazz pianist, Cologne</p>
-          <p class="project-desc">
-            The piano as a feedback instrument. Contact pickups and microphones listen to the
-            strings, my software analyses what it hears, and exciters on the soundboard feed
-            sound back into the piano, so it answers the pianist.
-          </p>
-          <p class="project-desc">
-            The idea comes from feedback patching on the modular synthesiser. I wrote the
-            analysis and calibration software, which Darius now uses at the piano.
-          </p>
-          <div class="project-tags">
-            <span class="tag">C++ / JUCE</span>
-            <span class="tag">Feedback systems</span>
-            <span class="tag">Acoustics</span>
-          </div>
-        </article>
-
-      </div>
-
-      <h3 class="project-category reveal" style="margin-top:5rem">Other things I've made</h3>
-      <div class="timeline reveal">
-        <div class="timeline-item">
-          <h3 class="timeline-title">Physical Tape</h3>
-          <p class="timeline-desc">A tape saturation plugin that simulates the magnetic field across the tape on the GPU, with cutting, splicing and looping.</p>
-        </div>
-        <div class="timeline-item">
-          <h3 class="timeline-title">P&iacute;obaire</h3>
-          <p class="timeline-desc">A physical model of the Irish uilleann pipes: chanter, drones and regulators. Work in progress.</p>
-        </div>
-        <div class="timeline-item">
-          <h3 class="timeline-title">teorainn</h3>
-          <p class="timeline-desc">An algorithmic reverb with two feedback tanks, grown out of a 24-hour hackathon prototype.</p>
-        </div>
-        <div class="timeline-item">
-          <h3 class="timeline-title">Serge Resonant Equaliser for Bela</h3>
-          <p class="timeline-desc">The classic Serge filter bank as firmware for the Bela embedded platform.</p>
-        </div>
-        <div class="timeline-item">
-          <h3 class="timeline-title">EmotionToCV</h3>
-          <p class="timeline-desc">Facial expression tracking turned into control voltage for a modular synthesiser.</p>
-        </div>
-        <div class="timeline-item">
-          <h3 class="timeline-title">Open-source tools</h3>
-          <p class="timeline-desc">
-            <a href="https://github.com/ziforge" target="_blank" rel="noopener">On GitHub</a>:
-            Cirklon instrument definitions, an Ableton Live remote script, a microtonal layout
-            for the ERAE Touch II, and a macOS fork of VCOTuner.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== EXPERIENCE ==================== -->
-  <section id="experience">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label data-line">02</p>
-        <h2 class="section-title">Experience</h2>
-        <hr class="section-rule">
-      </div>
-
-      <div class="timeline reveal">
-
-        <div class="timeline-item">
-          <p class="timeline-period">December 2026</p>
-          <h3 class="timeline-title">Artist in residence</h3>
-          <p class="timeline-subtitle">Baltic Analog Lab, Riga</p>
-          <p class="timeline-desc">Sonifying analog film with the modular synthesiser and Max/MSP.</p>
-        </div>
-
-        <div class="timeline-item">
-          <p class="timeline-period">December 2025 &middot; March 2026 &middot; July 2026</p>
-          <h3 class="timeline-title">Guest composer</h3>
-          <p class="timeline-subtitle"><a href="https://elektronmusikstudion.se/en/guest-composers/guest-composers-2026/george-redpath/" target="_blank" rel="noopener">Elektronmusikstudion (EMS), Stockholm</a></p>
-          <p class="timeline-desc">
-            Recording and modelling the studio's historic instruments for my thesis, and in
-            July recording <em>Three trees</em> with Daniel M Karlsson.
-          </p>
-        </div>
-
-        <div class="timeline-item">
-          <p class="timeline-period">2024&ndash;2025 &middot; 6 months</p>
-          <h3 class="timeline-title">Spatial audio collaboration</h3>
-          <p class="timeline-subtitle">Harman International</p>
-          <p class="timeline-desc">
-            Developed a spatialisation algorithm with activity detection, linking how people
-            describe space to the parameters that create it.
-          </p>
-        </div>
-
-        <div class="timeline-item">
-          <p class="timeline-period">February 2022 &ndash; August 2023</p>
-          <h3 class="timeline-title">Algorithm researcher</h3>
-          <p class="timeline-subtitle">Lumen ID, Lisburn</p>
-          <p class="timeline-desc">Face detection and data pipelines for an AI camera platform, in Python, C++ and Java.</p>
-        </div>
-
-        <div class="timeline-item">
-          <p class="timeline-period">September 2021 &ndash; February 2022</p>
-          <h3 class="timeline-title">Broadcast engineer</h3>
-          <p class="timeline-subtitle">DAZN, London</p>
-          <p class="timeline-desc">Live international sports broadcasts over SMPTE 2110 IP and satellite.</p>
-        </div>
-
-        <div class="timeline-item">
-          <p class="timeline-period">September 2017 &ndash; April 2021</p>
-          <h3 class="timeline-title">IoT and broadcast RF technician</h3>
-          <p class="timeline-subtitle">Arqiva</p>
-          <p class="timeline-desc">
-            Four years keeping the UK and Ireland's national broadcast network on air, from
-            AM, FM, DAB and TV transmitters at remote mountain sites to restoring 1940s&ndash;70s
-            Marconi and BBC transmitter electronics. Apprenticeship, then qualified engineer.
-          </p>
-        </div>
-
-        <div class="timeline-item">
-          <p class="timeline-period">Throughout</p>
-          <h3 class="timeline-title">Instrument repair, building and consulting</h3>
-          <p class="timeline-subtitle">Independent</p>
-          <p class="timeline-desc">Diagnosing and restoring vintage and modern synthesisers for musicians and studios.</p>
-        </div>
-
-        <div class="timeline-item">
-          <p class="timeline-period">Earlier</p>
-          <h3 class="timeline-title">Extreme music</h3>
-          <p class="timeline-subtitle">Unyielding Love, Belfast</p>
-          <p class="timeline-desc">Founding member of a grind and noisecore band. Music I co-wrote has toured across the UK.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== EDUCATION ==================== -->
-  <section id="education">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label data-line">03</p>
-        <h2 class="section-title">Education</h2>
-        <hr class="section-rule">
-      </div>
-
-      <div class="timeline reveal">
-        <div class="timeline-item">
-          <p class="timeline-period">2024&ndash;2026</p>
-          <h3 class="timeline-title">MSc Sound and Music Computing</h3>
-          <p class="timeline-subtitle">Aalborg University Copenhagen</p>
-          <p class="timeline-desc">Thesis graded 12. Includes an exchange semester in acoustics at NTNU, Trondheim.</p>
-        </div>
-        <div class="timeline-item">
-          <p class="timeline-period">2023&ndash;2024</p>
-          <h3 class="timeline-title">BEng (Hons) Electronic and Communication Engineering</h3>
-          <p class="timeline-subtitle">University of Huddersfield</p>
-          <p class="timeline-desc">First Class Honours.</p>
-        </div>
-        <div class="timeline-item">
-          <p class="timeline-period">2018&ndash;2020</p>
-          <h3 class="timeline-title">Foundation Degree in Electronic and Communications Engineering</h3>
-          <p class="timeline-subtitle">Birmingham City University</p>
-          <p class="timeline-desc">With Commendation, studied alongside the Arqiva apprenticeship.</p>
-        </div>
-      </div>
-
-      <p class="timeline-desc reveal" style="margin-top:2rem">
-        <strong>Tools I use most:</strong> C++, C, Python, SystemVerilog, Faust, Max/MSP and MATLAB;
-        Daisy, Bela, Zynq FPGAs, JUCE and Eurorack hardware; analog and mixed-signal circuit design,
-        RF measurement and field recording.
+  <!-- ==================== TITLE PAGE ==================== -->
+  <section class="title-page" id="chapters">
+    <div>
+      <div class="kicker">Instruments · Embedded sound · Modular synthesis</div>
+      <hr class="rule">
+      <h1>George Howard Redpath</h1>
+      <div class="role">embedded audio engineer and artist</div>
+      <p>
+        I'm from Northern Ireland and based in Copenhagen. I build instruments, write the DSP
+        that runs inside them, and play them. Lately I've been bringing the Buchla, Serge and EMS
+        instruments of Stockholm's Elektronmusikstudion back to life, and sonifying analog film in Riga.
       </p>
-    </div>
-  </section>
-
-  <!-- ==================== TALKS ==================== -->
-  <section id="publications">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label data-line">04</p>
-        <h2 class="section-title">Talks and community</h2>
-        <hr class="section-rule">
-      </div>
-
-      <div class="timeline reveal">
-        <div class="timeline-item">
-          <p class="timeline-period">2026</p>
-          <h3 class="timeline-title">DSP presentation, Rumtiden</h3>
-          <p class="timeline-subtitle">Stockholm</p>
-          <p class="timeline-desc">A public talk on modelling the EMS instruments, given during my March residency.</p>
-        </div>
-        <div class="timeline-item">
-          <h3 class="timeline-title">Demonstrations</h3>
-          <p class="timeline-subtitle">Superbooth, Berlin &middot; Dutch Modular Fest, Eindhoven</p>
-          <p class="timeline-desc">Showing new hardware to the modular synthesis community.</p>
-        </div>
-        <div class="timeline-item">
-          <h3 class="timeline-title">Beta tester, ERAE Touch II</h3>
-          <p class="timeline-subtitle">Embodme</p>
-          <p class="timeline-desc">Testing the controller before release and feeding back on its SysEx protocol.</p>
-        </div>
-        <div class="timeline-item">
-          <h3 class="timeline-title">Talk series and meetups</h3>
-          <p class="timeline-desc">
-            I host an international talk series on modular synthesis, live coding and video
-            synthesis, and co-organise a weekly meetup for making music apps on the Monome Norns.
-          </p>
-        </div>
+      <div class="index">
+        <a href="#gateless"><span class="num">I.</span><span>The Gateless Gate</span><span class="dots"></span><span>3</span></a>
+        <a href="#ems"><span class="num">II.</span><span>Virtualising EMS</span><span class="dots"></span><span>7</span></a>
+        <a href="#trees"><span class="num">III.</span><span>Three trees and Riga</span><span class="dots"></span><span>11</span></a>
+        <a href="#piano"><span class="num">IV.</span><span>The Feedback Network Piano</span><span class="dots"></span><span>15</span></a>
+        <a href="#author"><span class="num">V.</span><span>Of the author</span><span class="dots"></span><span>19</span></a>
       </div>
     </div>
+    <figure class="plate">
+      <img src="images/three-trees-cover.jpg" alt="Three trees album cover: three blue trees with knotted eyes under a moon">
+      <figcaption class="cap"><span>Plate I. <em>Three trees</em>, with Daniel M Karlsson. EMS, 2026.</span><span>fig. 1</span></figcaption>
+      <iframe src="https://bandcamp.com/EmbeddedPlayer/album=1201855712/size=small/bgcol=0b1020/linkcol=9fb4e6/transparent=true/" title="Three trees on Bandcamp" seamless></iframe>
+    </figure>
   </section>
 
-  <!-- ==================== CONTACT ==================== -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-label data-line">05</p>
-        <h2 class="section-title">Contact</h2>
-        <hr class="section-rule">
-      </div>
-
-      <div class="contact-content reveal">
-        <div class="contact-text">
-          <p>
-            Happy to talk about instruments, embedded audio, residencies or collaborations.
-          </p>
-
-          <div class="contact-links">
-
-            <a href="mailto:ghredpath@hotmail.com" class="contact-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-              </svg>
-              ghredpath@hotmail.com
-            </a>
-
-            <a href="https://www.instagram.com/seoirserippith/" target="_blank" rel="noopener" class="contact-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
-                <circle cx="12" cy="12" r="4"></circle>
-                <circle cx="17.5" cy="6.5" r="1"></circle>
-              </svg>
-              Instagram
-            </a>
-
-            <a href="https://www.linkedin.com/in/george-redpath-39b94319a" target="_blank" rel="noopener" class="contact-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-              LinkedIn
-            </a>
-
-            <a href="https://github.com/ziforge" target="_blank" rel="noopener" class="contact-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
-                <path d="M9 18c-4.51 2-5-2-7-2"></path>
-              </svg>
-              GitHub
-            </a>
-
-          </div>
-        </div>
+  <!-- ==================== I. THE GATELESS GATE ==================== -->
+  <section class="chapter" id="gateless">
+    <div class="chapter-head">
+      <div class="chapter-num">Chapter I</div>
+      <h2>The Gateless Gate</h2>
+      <div class="chapter-sub">a modular synthesiser built around an FPGA · in development</div>
+    </div>
+    <div class="chapter-body">
+      <figure class="plate">
+        <img src="images/screenshots/gateless-gate-panel.png" alt="The Gateless Gate front panel, lit" loading="lazy">
+        <figcaption class="cap"><span>Plate II. The front panel.</span><span>fig. 2</span></figcaption>
+      </figure>
+      <div class="text">
+        <p>
+          The instrument I've always wanted to play. Eurorack panels that behave as one instrument,
+          with an FPGA at the centre that knows how the system is patched and can bring a patch back
+          after the cables come out. Losing a patch the moment you unplug it has been part of modular
+          synthesis since the beginning. This is my answer to it.
+        </p>
+        <p>
+          I'm designing all of it: the case, panels, knobs and power supply, the analog input and
+          output stages, the mixed-signal circuit boards, and the gateware in SystemVerilog. Its first
+          voices will be the circuit models from my thesis.
+        </p>
+        <p class="marginalia">FPGA · SystemVerilog · PCB design · Eurorack</p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer>
-    <div class="container">
-      <p>&copy; 2026 George Howard Redpath</p>
+  <!-- ==================== II. VIRTUALISING EMS ==================== -->
+  <section class="chapter" id="ems">
+    <div class="chapter-head">
+      <div class="chapter-num">Chapter II</div>
+      <h2>Virtualising EMS Stockholm</h2>
+      <div class="chapter-sub">MSc thesis, Aalborg University Copenhagen · graded 12, the top mark</div>
+    </div>
+    <div class="chapter-body">
+      <div class="text">
+        <p>
+          Over 149 recording sessions at Elektronmusikstudion I captured the studio's Buchla, Serge
+          and EMS instruments. I then wrote circuit models of 25 modules from their original schematics
+          and fitted the component values to the recordings with an evolutionary optimiser.
+        </p>
+        <p>
+          The models run about 68 times faster than real time on a single core. At the defence,
+          33 modules ran as firmware on the Daisy embedded platform, so instruments that exist in one
+          room in Stockholm can be played anywhere.
+        </p>
+        <p class="marginalia">C++ · Daisy / STM32H7 · circuit modelling</p>
+      </div>
+      <figure class="plate">
+        <img src="images/ems-george-2025-insta.jpg" alt="George Redpath in the studio at Elektronmusikstudion, Stockholm" loading="lazy">
+        <figcaption class="cap"><span>At EMS, Stockholm, 2025.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================== III. THREE TREES AND RIGA ==================== -->
+  <section class="chapter" id="trees">
+    <div class="chapter-head">
+      <div class="chapter-num">Chapter III</div>
+      <h2>Three trees and Riga</h2>
+      <div class="chapter-sub">residencies and recordings · 2025&ndash;2026</div>
+    </div>
+    <div class="chapter-body single">
+      <div class="text">
+        <p>
+          I was a guest composer at
+          <a href="https://elektronmusikstudion.se/en/guest-composers/guest-composers-2026/george-redpath/" target="_blank" rel="noopener">Elektronmusikstudion</a>
+          in December 2025 and March 2026, and gave a talk on the modelling work at Rumtiden. In July
+          2026 I went back to record the album
+          <a href="https://georgeredpathanddanielmkarlsson.bandcamp.com/album/three-trees" target="_blank" rel="noopener"><em>Three trees</em></a>
+          with Daniel M Karlsson, an educator at EMS and creator of the SuperCollider framework
+          SuperClean, in the studio's spatialisation room.
+        </p>
+        <p>
+          In December 2026 I'm artist in residence at Baltic Analog Lab in Riga, sonifying analog film
+          with the modular synthesiser and Max/MSP, building towards a live-score screening.
+        </p>
+        <p>
+          Erica Synths, who build their instruments here in Riga, have lent me a Wiard system, their
+          Resonant Filterbank and a Bullfrog for the residency, and invited me to spend a day in their studio.
+        </p>
+        <p class="marginalia">modular synthesis · Max/MSP · field recording</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== IV. FEEDBACK NETWORK PIANO ==================== -->
+  <section class="chapter" id="piano">
+    <div class="chapter-head">
+      <div class="chapter-num">Chapter IV</div>
+      <h2>The Feedback Network Piano</h2>
+      <div class="chapter-sub">with Darius Heid, free jazz pianist, Cologne · in development</div>
+    </div>
+    <div class="chapter-body single">
+      <div class="text">
+        <p>
+          The piano as a feedback instrument. Contact pickups and microphones listen to the strings,
+          my software analyses what it hears, and exciters on the soundboard feed sound back into the
+          piano, so it answers the pianist.
+        </p>
+        <p>
+          The idea comes from feedback patching on the modular synthesiser. I wrote the analysis and
+          calibration software, which Darius now uses at the piano.
+        </p>
+        <p class="marginalia">C++ / JUCE · feedback systems · acoustics</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== V. OF THE AUTHOR ==================== -->
+  <section class="chapter" id="author">
+    <div class="chapter-head">
+      <div class="chapter-num">Chapter V</div>
+      <h2>Of the author</h2>
+      <div class="chapter-sub">work, study and talks</div>
+    </div>
+
+    <figure class="plate" style="max-width:420px;margin:0 auto 56px">
+      <img src="images/ems-george-2025.jpg" alt="George Redpath in sunglasses, polaroid taken near Trondheim, Norway" loading="lazy">
+      <figcaption class="cap"><span>The author near Trondheim, Norway, while studying acoustics at NTNU.</span></figcaption>
+    </figure>
+
+    <div class="register">
+      <div class="entry"><div class="when">December 2026</div><div><h3>Artist in residence</h3><div class="where">Baltic Analog Lab, Riga</div><p>Sonifying analog film with the modular synthesiser and Max/MSP.</p></div></div>
+      <div class="entry"><div class="when">2025 &middot; 2026</div><div><h3>Guest composer</h3><div class="where">Elektronmusikstudion (EMS), Stockholm</div><p>Recording and modelling the studio's historic instruments for my thesis, and in July 2026 recording <em>Three trees</em>.</p></div></div>
+      <div class="entry"><div class="when">2024&ndash;2025</div><div><h3>Spatial audio collaboration</h3><div class="where">Harman International · 6 months</div><p>A spatialisation algorithm with activity detection, linking how people describe space to the parameters that create it.</p></div></div>
+      <div class="entry"><div class="when">2022&ndash;2023</div><div><h3>Algorithm researcher</h3><div class="where">Lumen ID, Lisburn</div><p>Face detection and data pipelines for an AI camera platform.</p></div></div>
+      <div class="entry"><div class="when">2021&ndash;2022</div><div><h3>Broadcast engineer</h3><div class="where">DAZN, London</div><p>Live international sports broadcasts over SMPTE 2110 IP and satellite.</p></div></div>
+      <div class="entry"><div class="when">2017&ndash;2021</div><div><h3>IoT and broadcast RF technician</h3><div class="where">Arqiva</div><p>Four years keeping the UK and Ireland's national broadcast network on air, from transmitters at remote mountain sites to restoring 1940s&ndash;70s Marconi and BBC electronics.</p></div></div>
+      <div class="entry"><div class="when">Throughout</div><div><h3>Instrument repair, building and consulting</h3><div class="where">Independent</div><p>Diagnosing and restoring vintage and modern synthesisers for musicians and studios.</p></div></div>
+      <div class="entry"><div class="when">Earlier</div><div><h3>Extreme music</h3><div class="where">Unyielding Love, Belfast</div><p>Founding member of a grind and noisecore band. Music I co-wrote has toured across the UK.</p></div></div>
+    </div>
+
+    <div class="register" style="margin-top:48px">
+      <div class="entry"><div class="when">2024&ndash;2026</div><div><h3>MSc Sound and Music Computing</h3><div class="where">Aalborg University Copenhagen</div><p>Thesis graded 12, with an exchange semester in acoustics at NTNU, Trondheim.</p></div></div>
+      <div class="entry"><div class="when">2023&ndash;2024</div><div><h3>BEng (Hons) Electronic and Communication Engineering</h3><div class="where">University of Huddersfield</div><p>First Class Honours.</p></div></div>
+      <div class="entry"><div class="when">2018&ndash;2020</div><div><h3>Foundation Degree in Electronic and Communications Engineering</h3><div class="where">Birmingham City University</div><p>With Commendation, alongside the Arqiva apprenticeship.</p></div></div>
+    </div>
+
+    <div class="register" style="margin-top:48px">
+      <div class="entry"><div class="when">2026</div><div><h3>DSP presentation, Rumtiden</h3><div class="where">Stockholm</div><p>A public talk on modelling the EMS instruments.</p></div></div>
+      <div class="entry"><div class="when">Demonstrations</div><div><h3>Superbooth and Dutch Modular Fest</h3><div class="where">Berlin · Eindhoven</div><p>Showing new hardware to the modular synthesis community.</p></div></div>
+      <div class="entry"><div class="when">Pre-release</div><div><h3>Beta tester, ERAE Touch II</h3><div class="where">Embodme</div></div></div>
+      <div class="entry"><div class="when">Ongoing</div><div><h3>Talk series and meetups</h3><p>Host of an international talk series on modular synthesis, live coding and video synthesis, and co-organiser of a weekly Monome Norns meetup.</p></div></div>
+    </div>
+
+    <p class="tools">Tools most used: C++, C, Python, SystemVerilog, Faust, Max/MSP and MATLAB; Daisy, Bela, Zynq FPGAs, JUCE and Eurorack hardware; analog and mixed-signal circuit design, RF measurement and field recording.</p>
+  </section>
+
+  <!-- ==================== APPENDIX ==================== -->
+  <section class="chapter" id="appendix">
+    <div class="chapter-head">
+      <div class="chapter-num">Appendix</div>
+      <h2>Other things I've made</h2>
+    </div>
+    <div class="register">
+      <div class="entry"><div class="when">Plugin</div><div><h3>Physical Tape</h3><p>Tape saturation that simulates the magnetic field across the tape on the GPU, with cutting, splicing and looping.</p></div></div>
+      <div class="entry"><div class="when">Instrument</div><div><h3>P&iacute;obaire</h3><p>A physical model of the Irish uilleann pipes: chanter, drones and regulators. Work in progress.</p></div></div>
+      <div class="entry"><div class="when">Plugin</div><div><h3>teorainn</h3><p>An algorithmic reverb with two feedback tanks, grown out of a 24-hour hackathon prototype.</p></div></div>
+      <div class="entry"><div class="when">Firmware</div><div><h3>Serge Resonant Equaliser for Bela</h3><p>The classic Serge filter bank on the Bela embedded platform.</p></div></div>
+      <div class="entry"><div class="when">Interface</div><div><h3>EmotionToCV</h3><p>Facial expression tracking turned into control voltage for a modular synthesiser.</p></div></div>
+      <div class="entry"><div class="when">Open source</div><div><h3>Tools on <a href="https://github.com/ziforge" target="_blank" rel="noopener">GitHub</a></h3><p>Cirklon instrument definitions, an Ableton Live remote script, a microtonal layout for the ERAE Touch II, and a macOS fork of VCOTuner.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ==================== COLOPHON ==================== -->
+  <footer class="colophon" id="colophon">
+    <div class="chapter-num">Colophon</div>
+    <p>Happy to talk about instruments, embedded audio, residencies or collaborations.</p>
+    <p><a href="mailto:ghredpath@hotmail.com">ghredpath@hotmail.com</a></p>
+    <div class="links">
+      <a href="https://www.instagram.com/seoirserippith/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://georgeredpathanddanielmkarlsson.bandcamp.com/album/three-trees" target="_blank" rel="noopener">Bandcamp</a>
+      <a href="https://github.com/ziforge" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/george-redpath-39b94319a" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </footer>
 
-  <!-- Scripts -->
-  <script src="main.js?v=20"></script>
-
+</div>
 </body>
 </html>
